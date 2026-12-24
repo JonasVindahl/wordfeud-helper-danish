@@ -45,7 +45,8 @@ async function answer(req) {
   if (!u.searchParams.has('ko')) return [200, store.removed(lang)];
   const list = receiver.queue({ lang, key: String(req.headers['x-ejer'] || ''), ip }); return list ? [200, list] : [403];
 }
-const server = createServer({ requestTimeout: 10e3, headersTimeout: 5e3, maxHeaderSize: 8192 }, async (req, res) => {
+// Node ser kun efter langsomme kald hvert 30. sekund, hvis man ikke beder om andet. Så ville de 10 sekunder ikke gælde
+const server = createServer({ requestTimeout: 10e3, headersTimeout: 5e3, connectionsCheckingInterval: 2e3, maxHeaderSize: 8192 }, async (req, res) => {
   let code = 500, data; try { [code, data] = await answer(req); } catch (e) { console.error('fejl:', e.code || e.name); }   // aldrig indholdet
   if (res.destroyed) return;
   if (!req.complete) res.setHeader('connection', 'close');

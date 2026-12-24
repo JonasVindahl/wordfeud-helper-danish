@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, writeFileSync, readFileSync, mkdirSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { createReceiver } from '../../server/meld.mjs';
 import { openStore } from '../../server/sqlite.mjs';
 import { makeSieve, inSieve } from '../../server/sigte.mjs';
@@ -85,3 +85,9 @@ test('kontrol 3, fund 1: er der lukket for nøgler, siger modtageren prøv sener
 test('kontrol 3, fund 4: det samme ord igen bruger ikke af dagens 30', () => { const { store, send } = setup(); for (let i = 0; i < 40; i++) assert.equal(send('TRÆ'), 204); assert.equal(send('ÅL'), 204); assert.equal(store.list('da').find((x) => x.ord === 'TRÆ').antal, 1); });
 test('kontrol 3, fund 5: fortryd giver pladsen tilbage', () => { const { store, send, raw } = setup({ limits: { rows: 2 } }); for (let i = 0; i < 4; i++) { send('ÅL', { 'x-ejer': KEY }); undo(raw, 'ÅL', { 'x-ejer': KEY }); } assert.equal(store.full(), false); assert.equal(send('TRÆ'), 204); });
 test('kontrol 3, fund 6: en IPv4-adresse er den samme, uanset hvordan den er skrevet', () => { const { store, send } = setup(); for (const ip of ['1.2.3.4', '::ffff:1.2.3.4', '::ffff:102:304', '::FFFF:0102:0304', '0:0:0:0:0:ffff:102:304']) send('TRÆ', {}, ip); assert.equal(store.list('da')[0].antal, 1); send('TRÆ', {}, '::1'); send('TRÆ', {}, '1.2.3.5'); assert.equal(store.list('da')[0].antal, 3); });
+test('er basen låst et øjeblik af et andet program, venter modtageren i stedet for at fejle', async () => {
+  const f = join(mkdtempSync(join(tmpdir(), 'meld-')), 'm.sqlite'); openStore(f).close();
+  const other = spawn(process.execPath, ['-e', `const { DatabaseSync } = require('node:sqlite'); const d = new DatabaseSync(${JSON.stringify(f)}); d.exec('BEGIN IMMEDIATE'); console.log('låst'); setTimeout(() => d.exec('COMMIT'), 400);`]);
+  await new Promise((ok) => other.stdout.once('data', ok)); const store = openStore(f);
+  try { assert.equal(createReceiver({ store, origin: 'https://x.dk', known: () => true })({ method: 'POST', headers: H, body: '{"ord":"TRÆ","sprog":"da"}', ip: '203.0.113.7' }), 204); } finally { store.close(); other.kill(); }
+});

@@ -16,8 +16,9 @@ ID=$(date +%Y%m%d-%H%M%S)-$(node -p "JSON.parse(fs.readFileSync('$UD/side/versio
 F="-rlt --chmod=D755,F644 --chown=root:root"
 ssh "$VAERT" "mkdir -p '$MAPPE/udgaver' '$MAPPE/konf' '$MAPPE/modtager'"
 rsync $F "$UD/side/" "$MAAL/udgaver/$ID/"
-rsync $F server/nginx.conf "$MAAL/konf/"
+KONF=$(rsync $F -ci server/nginx.conf "$MAAL/konf/" | grep '^<f' || true)
 NYT=$(rsync $F -ci "$UD/modtager/" "$MAAL/modtager/" | grep '^<f' || true)
 [ -z "$(rsync -rcn --itemize-changes "$UD/side/" "$MAAL/udgaver/$ID/" | grep '^<f' || true)" ] || { echo 'filerne kom ikke rigtigt over, siden er ikke skiftet'; exit 1; }
 skift "$ID"
+[ -z "$KONF" ] || echo 'nginx.conf er ændret. Genstart appen, så den nye bruges.'
 [ -z "$NYT" ] || echo 'Modtageren er ændret. Genstart appen, så den nye bruges.'

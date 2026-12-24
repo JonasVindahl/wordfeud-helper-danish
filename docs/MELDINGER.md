@@ -60,9 +60,11 @@ Fjernede ord gælder på begge domæner. Ejernøglen og telefonens egen liste h�
 ### Læg en ny udgave ud
     MAAL=truenas:/mnt/ssd/Apps/wordfeud-web sh scripts/udgiv.sh
 
-Den kører enhedstestene, bygger, kopierer, kontrollerer filerne og skifter på ét øjeblik. Er selve modtageren ændret, siger den til, og så skal appen genstartes. Bagefter:
+Den kører enhedstestene, bygger, kopierer, kontrollerer filerne og skifter på ét øjeblik. Er modtageren eller `server/nginx.conf` ændret, siger den til, og så skal appen genstartes. Bagefter:
 
     PW=... node tests/e2e/udgivet.mjs https://wordfeud.jonasvindahl.dev --noegle=~/.config/wordfeud/noegle
+
+Skifter du til et nyere Node end 24 i `server/compose.yaml`, skal `--allow-net` med i `command`. Node 24 kender det ikke og starter ikke med det.
 
 ### Gå tilbage
     MAAL=truenas:/mnt/ssd/Apps/wordfeud-web sh scripts/udgiv.sh --tilbage            # viser udgaverne

@@ -19,6 +19,7 @@ services:
     restart: unless-stopped
   modtager:
     image: gcr.io/distroless/nodejs24-debian13:nonroot   # ingen skal og ingen andre programmer end node
+    # Fra Node 25 skal --allow-net med. Node 24 kender det ikke og starter ikke, hvis det står her.
     command: ["--permission", "--allow-fs-read=/app", "--allow-fs-read=/www", "--allow-fs-read=/base", "--allow-fs-write=/base", "/app/server/modtager.mjs"]
     environment:
       SIDE: /www/nu
