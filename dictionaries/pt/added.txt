@@ -1,0 +1,1 @@
+# Ét ord pr. linje. Ord her lægges til ordlisten ved næste build. Linjer med # er kommentarer.

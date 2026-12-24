@@ -1,0 +1,1 @@
+# Ét ord pr. linje. Ord her fjernes til sidst, også hvis de står i added.txt. Linjer med # er kommentarer.
