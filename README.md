@@ -22,7 +22,7 @@ Type your letters and see the best Wordfeud words, ranked by points. Danish firs
 ## Privacy
 
 Letters, patterns, results and history stay on the device. The page makes no requests to other domains.
-A reported word and its language are sent to the site's own receiver, see [docs/MELDINGER.md](docs/MELDINGER.md). Nothing else is.
+A reported word, its language and a random undo code are sent to the site's own receiver, and the word disappears for everyone, see [docs/MELDINGER.md](docs/MELDINGER.md). Nothing else is.
 
 ## Build and run
 

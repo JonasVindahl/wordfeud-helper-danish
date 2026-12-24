@@ -206,7 +206,7 @@ rows.addEventListener('keydown', (e) => {
 
 // ---- ord, der ikke findes i spillet ----
 // Bjælken kommer frem, når et ord er kopieret, og bliver stående, til man rører siden igen. Så er den der, når man kommer tilbage fra spillet.
-// Et meldt ord skjules straks på enheden. Er der en modtager (CONF.meld), sendes ordet først, når det ikke længere kan fortrydes.
+// Et rapporteret ord skjules straks på enheden. Er der en modtager (CONF.meld), sendes det efter 8 sekunder, og så er det væk hos alle.
 let gone = mem.reported(CONF.lang), removed = CONF.meld ? mem.loadRemoved(CONF.lang) : [], undone = CONF.meld ? mem.loadUndone(CONF.lang) : [], barWord = '', sendTimer, quiet = false, back = '';
 const barEl = $('bjaelke'), barHome = barEl.parentNode;
 const dock = () => { if (rows.contains(barEl)) barHome.append(barEl); };                        // listen skiftes ud, bjælken skal ikke med
@@ -218,8 +218,8 @@ function bar(w, done, li) {
 }
 const hide = () => client.hide([...new Set([...gone.map((x) => x.w), ...removed.filter((w) => !undone.some((x) => x.w === w))])]);
 function setGone(l) {
-  // Fortryder ejeren et ord, der er sendt, skal det også tilbage hos alle andre
-  const back = mem.ownerKey() ? gone.filter((x) => x.sent && !l.some((y) => y.w === x.w)).map(({ w }) => ({ w, sent: 0 })) : [];
+  // Fortrydes et ord, der er sendt, skal det også tilbage hos alle andre
+  const back = gone.filter((x) => x.sent && x.k && !l.some((y) => y.w === x.w)).map(({ w, k }) => ({ w, k, sent: 0 }));
   undone = [...back, ...undone.filter((x) => !l.some((y) => y.w === x.w) && !back.some((y) => y.w === x.w))]; if (CONF.meld) mem.saveUndone(CONF.lang, undone);
   gone = l; mem.saveReported(CONF.lang, gone); hide(); paintGone(); search(); if (back.length) sendGone();
 }
@@ -230,7 +230,7 @@ function paintGone() {
 $('meld').addEventListener('click', () => {
   const w = barWord; if (!w) return;
   const at = [...rows.children].findIndex((li) => li.contains(barEl)); quiet = true;
-  setGone([{ w, at: Date.now(), sent: 0 }, ...gone.filter((x) => x.w !== w)]); bar(w, true); $('meld-fortryd').focus({ preventScroll: true });
+  setGone([{ w, at: Date.now(), sent: 0, k: undone.find((x) => x.w === w)?.k || mem.code() }, ...gone.filter((x) => x.w !== w)]); bar(w, true); $('meld-fortryd').focus({ preventScroll: true });
   $('sig').textContent = `${w} ${T.hiddenNow}`; clearTimeout(sendTimer); sendTimer = setTimeout(() => {
     if (barWord === w) { const had = barEl.contains(document.activeElement); bar(''); if (had) rows.children[Math.min(Math.max(at, 0), rows.children.length - 1)]?.firstChild.focus({ preventScroll: true }); }
     sendGone();
@@ -239,25 +239,27 @@ $('meld').addEventListener('click', () => {
 $('meld-fortryd').addEventListener('click', () => { const w = barWord; bar(''); back = w; setGone(gone.filter((x) => x.w !== w)); });
 document.addEventListener('pointerdown', (e) => { if (barWord && !barEl.contains(e.target) && !e.target.closest('.row')) bar(''); });
 $('meldt-kopi').addEventListener('click', async () => { const b = $('meldt-kopi'); try { await navigator.clipboard.writeText(gone.map((x) => x.w).join('\n') + '\n'); b.textContent = T.copied; } catch { b.textContent = T.copyFailed; } setTimeout(() => { b.textContent = T.copyList; }, 1400); });
-// Kun ordet og sproget sendes. Ingen bogstaver, ingen søgning. Uden net prøves der igen næste gang.
-async function sendGone() {
+// Kun ordet, sproget og ordets egen tilfældige kode sendes. Ingen bogstaver, ingen søgning. Uden net prøves der igen næste gang.
+let sending = Promise.resolve(); const sendGone = () => { sending = sending.then(sendNow); };         // ét kald ad gangen, og intet bliver sprunget over
+async function sendNow() {
   if (!CONF.meld || navigator.onLine === false) return;
-  const post = (w, more) => { const key = mem.ownerKey(); return fetch(CONF.meld, { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json', ...(key ? { 'x-ejer': key } : {}) }, body: JSON.stringify({ ord: w, sprog: CONF.lang, ...more }) }); }, done = (r) => [202, 204, 422].includes(r.status);      // 422: ordet er allerede ude af ordbogen. Alt andet prøves igen næste gang
+  const post = (x, more) => fetch(CONF.meld, { method: 'POST', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ord: x.w, sprog: CONF.lang, kode: x.k, ...more }) }), done = (r) => [202, 204, 422].includes(r.status);      // 422: ordet er allerede ude af ordbogen. Alt andet prøves igen næste gang
   try {
-    for (const x of undone.filter((y) => !y.sent).slice(0, 20)) { const r = await post(x.w, { fortryd: true });
-      if (r.status === 401) { mem.dropOwnerKey(); undone = []; mem.saveUndone(CONF.lang, undone); hide(); search(); break; }      // nøglen er ikke ejerens, så ordet er stadig fjernet
-      if (r.status !== 204) return; x.sent = 1; mem.saveUndone(CONF.lang, undone); }
-    for (const x of gone.filter((y) => !y.sent && Date.now() - y.at > 7900).slice(0, 20)) { const key = mem.ownerKey(), r = await post(x.w); if (!done(r)) return; if (key && r.status === 202) mem.dropOwnerKey(); x.sent = 1; mem.saveReported(CONF.lang, gone); }
+    for (const x of undone.filter((y) => !y.sent).slice(0, 20)) { const r = await post(x, { fortryd: true });
+      if (r.status !== 204 && r.status !== 401) return;                                          // 401: en anden har også fjernet ordet. Så er det kun tilbage på den her enhed
+      x.sent = 1; mem.saveUndone(CONF.lang, undone); }
+    for (const x of gone.filter((y) => !y.sent && Date.now() - y.at > 7900).slice(0, 20)) { if (!x.k) { x.k = mem.code(); mem.saveReported(CONF.lang, gone); } if (!done(await post(x))) return; x.sent = 1; mem.saveReported(CONF.lang, gone);
+      if (!gone.includes(x)) { undone = [{ w: x.w, k: x.k, sent: 0 }, ...undone]; mem.saveUndone(CONF.lang, undone); sendGone(); } }      // fortrudt, mens det blev sendt
   } catch { /* uden net: prøves igen næste gang */ }
 }
-// Ord, ejeren har fjernet for alle. Kun sproget sendes. Fejler det, bruges listen fra sidst.
+// Ord, der er fjernet for alle. Kun sproget sendes. Fejler det, bruges listen fra sidst.
 async function fetchRemoved() {
   if (!CONF.meld || navigator.onLine === false) return;
   try {
     const r = await fetch(`${CONF.meld}?sprog=${CONF.lang}`, { credentials: 'omit' }), l = r.ok && await r.json(); if (!Array.isArray(l)) return;
     const next = mem.wordList(l), before = gone.length + undone.length, was = removed.join();
     undone = undone.filter((x) => !x.sent || next.includes(x.w));
-    if (!mem.ownerKey()) gone = gone.filter((x) => !next.includes(x.w));                          // forslaget er godkendt, så det står ikke længere på ens egen liste
+    gone = gone.filter((x) => x.k || !next.includes(x.w));                                        // et gammelt forslag uden kode er godkendt og kan ikke fortrydes herfra
     removed = next; if (was === next.join() && before === gone.length + undone.length) return;
     mem.saveRemoved(CONF.lang, removed); mem.saveUndone(CONF.lang, undone); mem.saveReported(CONF.lang, gone); hide(); paintGone(); search();
   } catch { /* næste gang */ }
@@ -348,11 +350,8 @@ if (last) {
   const f = +last.from, t = +last.to, ok = f >= 2 && t >= f && t <= 15;
   Object.assign(S, { rack: cleanRack(last.rack).slice(0, MAX_RACK), board: typeof last.board === 'string' ? cleanBoard(last.board).slice(0, MAX_BOARD) : '', from: ok ? f : 0, to: ok ? t : 0, sort: SORTS.includes(last.sort) ? last.sort : 'score' });
 }
-// Et link med #ejer=nøgle gør enheden til ejerens. Så tæller dens meldinger som godkendt. Nøglen bliver kun på enheden og fjernes fra adressen.
-function fromOwner() { if (!location.hash.startsWith('#ejer=')) return; mem.setOwnerKey(location.hash.slice(6)); history.replaceState(null, '', location.pathname); }
-addEventListener('hashchange', () => { fromOwner(); if (fromLink()) change({}); });
+addEventListener('hashchange', () => { if (fromLink()) change({}); });
 paintInputs(); paintOffline(); paintEmpty();
-fromOwner();
 paintGone(); if (gone.length || removed.length) hide();
 setTimeout(sendGone, gone.some((x) => !x.sent && Date.now() - x.at < 8000) ? 8100 : 4000);      // et ord meldt lige før en genindlæsning skal også med
 client.init(CONF.lang, CONF.ordbog);
@@ -360,4 +359,4 @@ if (matchMedia('(pointer:fine)').matches && !matchMedia('(any-pointer:coarse)').
 register();
 addEventListener('load', () => setTimeout(() => { client.update(); fetchRemoved(); }, 1500));
 addEventListener('online', () => { if (status.phase === 'failed') client.init(CONF.lang, CONF.ordbog); else client.update(); if (shell === false) register(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keep(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keep(); else { sendGone(); if (!barWord) fetchRemoved(); } });   // tilbage fra spillet. Er et ord valgt, må listen ikke flytte sig

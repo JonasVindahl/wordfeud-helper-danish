@@ -41,7 +41,7 @@ export default {
     ['Hoe worden de punten geteld?', 'Elke letter geeft evenveel als de steen in Wordfeud. Heb je zeven stenen en gebruik je ze allemaal, dan zijn de 40 extra punten meegeteld. Bonusvakjes niet.'],
     ['Worden mijn letters ergens naartoe gestuurd?', 'Nee. Het zoeken gebeurt op je eigen apparaat en er zijn geen statistieken. De site haalt alleen nieuwe versies van zichzelf en van de woordenlijst op. {meldt}'],
   ],
-  meldt: 'Meld je een woord, dan wordt alleen het woord zelf verstuurd.',
+  meldt: 'Meld je een woord, dan verdwijnt het ook voor anderen. Alleen het woord en een willekeurige code worden verstuurd, zodat je het ongedaan kunt maken.',
   by: 'Gemaakt door', version: 'Versie', code: 'Code op GitHub', dict: 'Woordenlijst',
   joker: {
     title: 'De joker in Wordfeud: regels, punten en goede zetten', desc: 'Wat een joker mag zijn in Wordfeud, wat hij oplevert en wanneer je hem het beste gebruikt. Met voorbeelden om te proberen.',

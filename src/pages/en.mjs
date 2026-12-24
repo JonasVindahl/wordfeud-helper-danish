@@ -41,7 +41,7 @@ export default {
     ['How are points counted?', 'Each letter scores the same as its tile in Wordfeud. If you have seven tiles and use them all, the 40 extra points are included. Bonus squares are not.'],
     ['Are my letters sent anywhere?', 'No. The search runs on your own device, and there are no statistics. The site only gets new versions of itself and of the dictionary. {meldt}'],
   ],
-  meldt: 'If you report a word, only the word itself is sent.',
+  meldt: 'If you report a word, it is removed for others too. Only the word and a random code are sent, so you can undo it.',
   by: 'Made by', version: 'Version', code: 'Code on GitHub', dict: 'Word list',
   joker: {
     title: 'Blank tiles in Wordfeud: rules, points and good plays', desc: 'What a blank tile can do in Wordfeud, what it scores and when it pays to use it. With examples you can try.',

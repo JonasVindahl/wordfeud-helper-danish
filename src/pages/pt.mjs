@@ -41,7 +41,7 @@ export default {
     ['Como são contados os pontos?', 'Cada letra vale o mesmo que a peça no Wordfeud. Se tiver sete peças e as usar todas, os 40 pontos extra já estão contados. As casas de bónus não.'],
     ['As minhas letras são enviadas para algum lado?', 'Não. A pesquisa é feita no seu aparelho e não há estatísticas. O site só vai buscar versões novas de si próprio e do dicionário. {meldt}'],
   ],
-  meldt: 'Se assinalar uma palavra, só a própria palavra é enviada.',
+  meldt: 'Se assinalar uma palavra, ela desaparece também para os outros. Só são enviados a palavra e um código aleatório, para poder anular.',
   by: 'Feito por', version: 'Versão', code: 'Código no GitHub', dict: 'Lista de palavras',
   joker: {
     title: 'O joker no Wordfeud: regras, pontos e boas jogadas', desc: 'O que o joker pode ser no Wordfeud, quanto vale e quando compensa usá-lo. Com exemplos para experimentar.',

@@ -3,8 +3,8 @@
 //   node scripts/meldinger.mjs --modtager https://siden --noegle fil     ord fra modtageren på nettet. Dine egne er valgt på forhånd, andres vises med opslag i Retskrivningsordbogen
 //   node scripts/meldinger.mjs --base meldinger.sqlite    det samme fra en base på egen maskine
 //     --godkend ORD,ORD   eller   --godkend-alle          vælg også andres
-//     --afvis ORD,ORD     eller   --afvis-alle            smid andres væk
-// På nettet fjerner --godkend ordet for alle med det samme. Ordene skrives også i excluded.txt, så de er ude af ordbogen næste gang, der bygges.
+//     --afvis ORD,ORD     eller   --afvis-alle            smid andres væk. Er ordet fjernet for alle, kommer det tilbage
+// På nettet gør --godkend, at ordet er fjernet for altid, og at kun du kan fortryde. Ordene skrives også i excluded.txt, så de er ude af ordbogen næste gang, der bygges.
 // Uden --skriv vises kun, hvad der ville ske. --sprog da (standard). --mange: tillad over 50 ord på én gang.
 //
 // Sikkerhed: et meldt ord er kun en tekst, der slås op. Der skrives aldrig andet i excluded.txt end ord, som allerede står i ordbogen,
@@ -42,11 +42,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (rows.length) { own.push(...rows.filter((x) => x.ejer).map((x) => x.ord)); others = rows.filter((x) => !x.ejer).map((x) => x.ord); }
   const p = plan({ words: [...readList(join(dir, 'words.txt')), ...readList(join(dir, 'added.txt'))], excluded: readList(file), own, others, approve: list('godkend'), approveAll: has('godkend-alle'), lang });
   const reject = has('afvis-alle') ? p.waiting : plan({ words: p.waiting, excluded: [], own: list('afvis'), lang }).take, left = p.waiting.filter((w) => !reject.includes(w));
-  for (const w of left) console.log(`venter  ${w.padEnd(16)} ${rows.find((x) => x.ord === w)?.antal ?? 1} meldinger  https://ro.dsn.dk/?query=${encodeURIComponent(w.toLocaleLowerCase(lang))}`);
+  for (const w of left) console.log(`${rows.find((x) => x.ord === w)?.vaek ? 'fjernet' : 'venter '} ${w.padEnd(16)} ${rows.find((x) => x.ord === w)?.antal ?? 1} meldinger  https://ro.dsn.dk/?query=${encodeURIComponent(w.toLocaleLowerCase(lang))}`);
   if (p.dropped) console.log(`${p.dropped} linjer var ikke ord og er smidt væk.`);
   if (p.unknown.length) console.log(`Ikke i ordbogen eller allerede fjernet: ${p.unknown.join(', ')}`);
   if (p.take.length > 50 && !has('mange')) throw new Error(`${p.take.length} ord på én gang ligner en fejl. Kør igen med --mange, hvis det er meningen.`);
-  console.log(`${p.take.length} ord fjernes: ${p.take.join(', ') || 'ingen'}. ${reject.length} afvises. ${left.length} venter på dig.`);
+  console.log(`${p.take.length} ord fjernes: ${p.take.join(', ') || 'ingen'}. ${reject.length} afvises. ${left.length} fra siden står, som de er.`);
   if (!has('skriv')) console.log('Intet er ændret endnu. Kør igen med --skriv.');
   else {
     if (p.take.length) { const old = readFileSync(file, 'utf8'); appendFileSync(file, (old.endsWith('\n') || !old ? '' : '\n') + p.take.join('\n') + '\n'); console.log(`Skrevet i ${file}. Byg igen med node scripts/build.mjs`); }

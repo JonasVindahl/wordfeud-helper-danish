@@ -41,7 +41,7 @@ export default {
     ['Hur räknas poängen?', 'Varje bokstav ger lika mycket som brickan i Wordfeud. Har du sju brickor och använder alla är de 40 extra poängen medräknade. Bonusrutor är det inte.'],
     ['Skickas mina bokstäver någonstans?', 'Nej. Sökningen sker på din egen enhet och det finns ingen statistik. Sidan hämtar bara nya versioner av sig själv och av ordlistan. {meldt}'],
   ],
-  meldt: 'Rapporterar du ett ord skickas bara själva ordet.',
+  meldt: 'Rapporterar du ett ord försvinner det även för andra. Bara ordet och en slumpmässig kod skickas, så att du kan ångra dig.',
   by: 'Gjord av', version: 'Version', code: 'Kod på GitHub', dict: 'Ordlista',
   joker: {
     title: 'Joker i Wordfeud: regler, poäng och bra drag', desc: 'Vad en joker får vara i Wordfeud, vad den ger och när det lönar sig att använda den. Med exempel du kan prova.',

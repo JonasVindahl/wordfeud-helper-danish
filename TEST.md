@@ -22,7 +22,7 @@ Node 24 eller nyere. Selve siden har ingen pakker. Browsertestene bruger Playwri
 | `node tests/e2e/funktioner.mjs` | Hver funktion på seks størrelser, og om noget hopper, mens siden henter. `--motor=webkit` eller `firefox`, `--enhed=telefon`, `--kun=joker` |
 | `node tests/e2e/uden-net.mjs` | Slukket server, ny browser med samme profil, nyt sprog, opdatering, afbrudt og ødelagt opdatering, ryddet lager. Sprog, udgave og overskrift skal være sidens egne |
 | `node tests/e2e/opgradering.mjs` | Fra den gamle side (d15481e) til den nye i samme browser |
-| `node tests/e2e/modtager.mjs /mappe` | Rapporterede ord med den rigtige modtager: ejerens telefon og en fremmeds. Kræver en udgave bygget med `--meld=/api/meld`. `test-alt.sh` gør det selv |
+| `node tests/e2e/modtager.mjs /mappe` | Rapporterede ord med den rigtige modtager og to telefoner på den almindelige side. Kræver en udgave bygget med `--meld=/api/meld`. `test-alt.sh` gør det selv |
 | `node tests/e2e/udgivet.mjs https://siden --noegle=fil` | Den side, der ligger på nettet: alle sider, lagring, søgning, uden net og Rapportér. Rydder op efter sig |
 | `node tests/e2e/maal.mjs` | Gammel mod ny på samme vilkår. Skriver `docs/redesign/maalinger.json` |
 | `node --expose-gc tests/bench/formater.mjs` | Tre ordbogsformater med samme søgninger |

@@ -1,7 +1,7 @@
 // Modtageren til knappen Rapportér. Kører i sin egen container bag nginx, se compose.yaml og docs/MELDINGER.md.
 //   POST /api/meld              meld eller fortryd et ord. Reglerne står i meld.mjs
-//   GET  /api/meld?sprog=da     ord, ejeren har fjernet. Alle må læse den, og siden skjuler ordene
-//   GET  /api/meld?sprog=da&ko  hele køen med andres forslag. Kræver ejernøglen
+//   GET  /api/meld?sprog=da     ord, der er fjernet for alle. Alle må læse den, og siden skjuler ordene
+//   GET  /api/meld?sprog=da&ko  alt, der er rapporteret. Kræver ejernøglen
 // Den starter ingen programmer, og containeren har ingen skal, intet net ud og må kun skrive i basens mappe.
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';

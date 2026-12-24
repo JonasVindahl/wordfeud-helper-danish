@@ -5,14 +5,15 @@ Nogle ord står i ordbogen, men ikke i spillet. Tryk på ordet og så på Rappor
 ## Hvad der sker
 1. Ordet forsvinder med det samme på din egen enhed, også uden net. Det kan fortrydes.
 2. Ordene står under "Ord, du har rapporteret" i hjælpen, hvor de kan kopieres eller hentes tilbage.
-3. Er modtageren slået til, sendes ordet og sproget. Ikke andet.
-4. Rapporterer du selv et ord, forsvinder det hos alle, næste gang de åbner siden med net. Bagefter er ordet også væk uden net.
-5. Fortryder du, kommer ordet tilbage hos alle på samme måde.
-6. Rapporterer en anden et ord, forsvinder det kun hos dem selv. Hos dig venter det som et forslag.
+3. Er modtageren slået til, sendes ordet, sproget og en tilfældig kode efter 8 sekunder. Ikke andet. Koden er ny for hvert ord.
+4. Så forsvinder ordet hos alle, næste gang de åbner siden eller kommer tilbage til den med net. Bagefter er det også væk uden net.
+5. Fortryder man på den samme enhed, kommer ordet tilbage hos alle på samme måde. Det er det, koden er til.
 
-En fremmed kan altså aldrig fjerne et ord for andre. De kan kun foreslå det.
+Det gælder alle, der bruger den almindelige side. Der er intet link, ingen konto og intet at sætte op.
 
-## Se andres forslag, og skriv ordene ind i ordbogen
+Højst 10 ord om dagen pr. afsender og 50 om dagen i alt fjernes for alle, og højst 1.000 kan være væk på én gang. Derover forsvinder ordet kun hos den, der rapporterer, og venter som et forslag. Enheder på samme net tæller som én afsender.
+
+## Se, hvad der er rapporteret, og hent et ord tilbage
 Vis først, hvad der ville ske:
 
     node scripts/meldinger.mjs --modtager https://wordfeud.jonasvindahl.dev --noegle ~/.config/wordfeud/noegle
@@ -21,7 +22,7 @@ Gør det:
 
     node scripts/meldinger.mjs --modtager https://wordfeud.jonasvindahl.dev --noegle ~/.config/wordfeud/noegle --godkend ORD,ORD --afvis ORD --skriv
 
-Dine egne er valgt på forhånd. Andres vises med et link til Retskrivningsordbogen og tages kun med, hvis du skriver `--godkend ORD,ORD` eller `--godkend-alle`. Et godkendt ord forsvinder hos alle med det samme. Ordene skrives også i `excluded.txt`, så de helt er ude af ordbogen, næste gang der bygges.
+Hvert ord vises med et link til Retskrivningsordbogen. `fjernet` er væk hos alle, `venter` er kun et forslag. `--afvis ORD` henter ordet tilbage til alle, og `--afvis-alle` henter alt tilbage på én gang. `--godkend ORD,ORD` gør det endeligt: ordet bliver skrevet i `excluded.txt` og er helt ude af ordbogen, næste gang der bygges.
 
 Uden modtager kan du kopiere listen fra hjælpen ned i en fil og bruge `--fra liste.txt`.
 
@@ -32,21 +33,22 @@ Uden modtager kan du kopiere listen fra hjælpen ned i en fil og bruge `--fra li
 | Et ord, der ikke findes | Afvises. Ordet skal stå i ordbogen i forvejen. Omkring 1 ud af 1.700 opdigtede ord slipper forbi det tjek, men gør intet, for siden og kommandoen slår dem op igen |
 | Få noget til at køre på serveren | Der startes ingen programmer, og processen har ikke lov til det. Containeren har ingen skal, ingen vej ud på nettet eller til resten af huset, og kan kun skrive i basens mappe |
 | Skrive noget andet i `excluded.txt` | Kun ord, som allerede står i ordbogen, skrives |
+| Tømme ordbogen for andre | Højst 10 ord pr. afsender og 50 i alt om dagen fjernes for alle, og alt kan hentes tilbage med én kommando |
 | Mange meldinger fra én | Højst 30 forskellige ord om dagen, og samme ord tæller én gang. For IPv6 er én hele /48-nettet |
 | Fylde køen | Plads til 100.000 ord og højst 10.000 nye om dagen. Det svageste forslag ryger ud først |
 | Læse andres forslag | Kræver ejernøglen. Listen over fjernede ord er åben for alle, for siden skal bruge den |
-| Bringe et ord tilbage | Kræver ejernøglen |
-| Udgive sig for dig | Kræver ejernøglen. Efter fem forkerte afvises alt med en nøgle fra den afsender resten af dagen, og en rigtig telefon prøver selv igen næste dag |
-| Lokke dig til at åbne et link med en forkert nøgle | Har enheden en nøgle, skifter den ikke. Har den ingen, glemmes den forkerte, når modtageren afviser den |
+| Bringe et ord tilbage, en anden har fjernet | Kræver ejernøglen eller den kode, som kun den andens enhed har. Koden ligger ikke i basen, kun et aftryk af den |
+| Udgive sig for dig | Kræver ejernøglen, som kun kommandoen bruger. Efter fem forkerte afvises alt med en nøgle fra den afsender resten af dagen |
 | Sende fra en anden side | Afvises på afsenderadressen |
 | Spørge løs | Højst to kald i sekundet pr. afsender, med plads til 20 på én gang. Siden selv bliver ikke bremset |
 | Lade som om man er en anden afsender | Kun de to proxyer foran siden må fortælle, hvem der spørger. Falske hoveder tæller ikke, prøvet på begge domæner |
 
 IP-adressen gemmes ikke. Der gemmes en kode, som er regnet ud med dagens salt. Saltet findes kun i modtagerens hukommelse, og koderne slettes senest en time efter midnat (UTC). Webserveren skriver heller ikke ned, hvem der besøger siden. Cloudflare og Pangolin foran den har deres egne regler.
 
-Modtageren er prøvet angrebet på en kopi. Ingen af forsøgene fik kørt en kommando eller skrevet andet end et ord fra ordbogen. De svagheder, der blev fundet, er rettet og har hver sin test i `tests/unit/meld.test.mjs`. Fortryd og den del, der kører på NAS'en, kom til bagefter. To ting har vi ladet stå:
-- Samme person kan melde det samme ord igen næste dag, og så tæller det to, fordi vi ikke gemmer, hvem der er hvem. Du ser antallet, men det er altid dig, der bestemmer.
-- Bliver der sendt 10.000 meldinger på én dag, tages der ikke flere fremmede imod før næste dag. Dine egne kommer stadig igennem, og andres enheder prøver igen senere.
+Modtageren er prøvet angrebet på en kopi. Ingen af forsøgene fik kørt en kommando eller skrevet andet end et ord fra ordbogen. De svagheder, der blev fundet, er rettet og har hver sin test i `tests/unit/meld.test.mjs`. Fortryd og den del, der kører på NAS'en, kom til bagefter. Tre ting har vi ladet stå:
+- En fremmed kan fjerne et rigtigt ord for alle, op til loftet. Det er prisen for, at ingen skal sætte noget op.
+- Samme person kan melde det samme ord igen næste dag, og så tæller det to, fordi vi ikke gemmer, hvem der er hvem.
+- Bliver der sendt 10.000 meldinger på én dag, tages der ikke flere imod før næste dag. Enhederne prøver selv igen.
 
 ## Sådan ligger den på nettet
 Siden og modtageren er én app på NAS'en, `wordfeud-web`, med to containere. Opsætningen står i `server/compose.yaml` og `server/nginx.conf`.
@@ -55,7 +57,7 @@ Siden og modtageren er én app på NAS'en, `wordfeud-web`, med to containere. Op
 - `wordfeud.jonasvindahl.dev` kommer ind gennem Cloudflares tunnel.
 - Begge ender i den samme nginx. Den viser siden og sender kun `/api/meld` videre til modtageren. Er modtageren nede, virker siden stadig.
 
-Fjernede ord gælder på begge domæner. Ejernøglen og telefonens egen liste hører til det domæne, man åbnede siden på.
+Fjernede ord gælder på begge domæner. Enhedens egen liste, hvor man kan fortryde, hører til det domæne, man åbnede siden på.
 
 ### Læg en ny udgave ud
     MAAL=truenas:/mnt/ssd/Apps/wordfeud-web sh scripts/udgiv.sh
@@ -73,7 +75,7 @@ Skifter du til et nyere Node end 24 i `server/compose.yaml`, skal `--allow-net` 
 Den helt gamle side ligger urørt i `/mnt/ssd/Apps/wordfeud` med sin egen app, `wordfeud-helper`, som er stoppet. Stop `wordfeud-web` og start den, så er alt som før.
 
 ### Nøglerne
-`node scripts/noegle.mjs ~/.config/wordfeud` laver dem én gang og viser intet på skærmen. En nøgle, der findes, bliver ikke overskrevet. Modtageren kender kun en kontrolsum af nøglen, og uden den starter den ikke. Åbn adressen i filen `link` én gang på din telefon og én gang på din iPad. Så er de to dine.
+`node scripts/noegle.mjs ~/.config/wordfeud` laver dem én gang og viser intet på skærmen. En nøgle, der findes, bliver ikke overskrevet. Modtageren kender kun en kontrolsum af nøglen, og uden den starter den ikke. Den bruges kun af `scripts/meldinger.mjs`. Siden kender den ikke.
 
 ### Filer, der kun ligger på NAS'en
 | Mappe | Indhold |

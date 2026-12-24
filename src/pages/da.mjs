@@ -43,7 +43,7 @@ export default {
     ['Hvordan regnes point ud?', 'Hvert bogstav giver det samme som brikken i Wordfeud. Har du syv brikker og bruger dem alle, er de 40 ekstra point talt med. Bonusfelter er ikke.'],
     ['Bliver mine bogstaver sendt nogen steder hen?', 'Nej. Der søges på din egen telefon, og der er ingen statistik. Siden henter kun nye udgaver af sig selv og af ordbogen. {meldt}'],
   ],
-  meldt: 'Rapporterer du et ord, sendes kun selve ordet.',
+  meldt: 'Rapporterer du et ord, forsvinder det også for andre. Der sendes kun ordet og en tilfældig kode, så du kan fortryde.',
   by: 'Lavet af', version: 'Udgave', code: 'Kode på GitHub', dict: 'Ordliste',
   joker: {
     title: 'Joker i Wordfeud: regler, point og gode træk', desc: 'Hvad en joker må i Wordfeud, hvad den giver, og hvornår det kan betale sig at bruge den. Med eksempler, du kan prøve.',
