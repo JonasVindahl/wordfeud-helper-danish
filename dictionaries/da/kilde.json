@@ -1,5 +1,5 @@
 {
- "kilde": "Svarer til Det Centrale Ordregister (COR) 1.5.0.0, Dansk Sprognævn. 403.899 af 403.899 ord findes der.",
+ "kilde": "words.txt svarer til Det Centrale Ordregister (COR) 1.5.0.0, Dansk Sprognævn. added.txt og excluded.txt bringer den op på COR 1.5.1.0, som svarer til Retskrivningsordbogen 5.1 fra 2025.",
  "url": "https://ordregister.dk/",
  "licens": "CC0 står på ordregister.dk for nærliggende udgaver, men ingen licenslinje for 1.5.x er fundet.",
  "rettigheder": "ejerens valg",
