@@ -1,0 +1,1543 @@
+{
+ "captured": "2026-12-23T21:12:54.381Z",
+ "engine_sha256": "7e7ce8e32f6d2a626ee9c9578fa2039a16968e984dac5c7db180c0a809a1cb99",
+ "dictionary_sha256": "f57ef7cbb3003c968fa4ea11b46913a4a080f53bd3ce57a6b78fdcc57975fbe4",
+ "words": 403899,
+ "cases": [
+  {
+   "letters": "TRÆNOES",
+   "filters": {},
+   "count": 192,
+   "set_sha256": "7a7c6e5bc5cdd65058ca1e9edac7f6ace5f9c817885428f7fd855c7d9770befe",
+   "top": [
+    [
+     "NÆREST",
+     11,
+     0
+    ],
+    [
+     "NÆSTER",
+     11,
+     0
+    ],
+    [
+     "SNÆRET",
+     11,
+     0
+    ],
+    [
+     "STÆREN",
+     11,
+     0
+    ],
+    [
+     "TRÆNES",
+     11,
+     0
+    ],
+    [
+     "ÆONERS",
+     11,
+     0
+    ],
+    [
+     "ÆRTENS",
+     11,
+     0
+    ],
+    [
+     "NÆETS",
+     10,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOE?",
+   "filters": {},
+   "count": 914,
+   "set_sha256": "3463676c0e7e9c29888c3b256efcca566c94f00c45b42de84e08cb5009bef7e4",
+   "top": [
+    [
+     "MONETÆR",
+     11,
+     1
+    ],
+    [
+     "OPTRÆNE",
+     11,
+     1
+    ],
+    [
+     "OPTRÆN",
+     10,
+     1
+    ],
+    [
+     "TROKÆEN",
+     10,
+     1
+    ],
+    [
+     "NÆRET",
+     9,
+     0
+    ],
+    [
+     "TRÆNE",
+     9,
+     0
+    ],
+    [
+     "ÆONER",
+     9,
+     0
+    ],
+    [
+     "ÆRTEN",
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOE??",
+   "filters": {},
+   "count": 5442,
+   "set_sha256": "e07788826c1e1e0acfcc284ff1f584be01e8c398fa38658a1e0060814779b072",
+   "top": [
+    [
+     "MONETÆR",
+     11,
+     1
+    ],
+    [
+     "OPTRÆNE",
+     11,
+     1
+    ],
+    [
+     "OPTRÆN",
+     10,
+     1
+    ],
+    [
+     "TROKÆEN",
+     10,
+     1
+    ],
+    [
+     "OVERMÆT",
+     10,
+     2
+    ],
+    [
+     "FORNÆGTE",
+     10,
+     2
+    ],
+    [
+     "FORTÆNKE",
+     10,
+     2
+    ],
+    [
+     "FORVÆNTE",
+     10,
+     2
+    ]
+   ]
+  },
+  {
+   "letters": "trænoes",
+   "filters": {},
+   "count": 192,
+   "set_sha256": "7a7c6e5bc5cdd65058ca1e9edac7f6ace5f9c817885428f7fd855c7d9770befe",
+   "top": [
+    [
+     "NÆREST",
+     11,
+     0
+    ],
+    [
+     "NÆSTER",
+     11,
+     0
+    ],
+    [
+     "SNÆRET",
+     11,
+     0
+    ],
+    [
+     "STÆREN",
+     11,
+     0
+    ],
+    [
+     "TRÆNES",
+     11,
+     0
+    ],
+    [
+     "ÆONERS",
+     11,
+     0
+    ],
+    [
+     "ÆRTENS",
+     11,
+     0
+    ],
+    [
+     "NÆETS",
+     10,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "ÆØÅ",
+   "filters": {},
+   "count": 0,
+   "set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "top": []
+  },
+  {
+   "letters": "ÅRSDAG",
+   "filters": {},
+   "count": 57,
+   "set_sha256": "e9a2d4df1c10dd9b1ef383f41e7cfbe80fe2d5c726fcadcd8b645ea4506d075d",
+   "top": [
+    [
+     "ÅRSDAG",
+     13,
+     0
+    ],
+    [
+     "GRÅDS",
+     12,
+     0
+    ],
+    [
+     "GÅRDS",
+     12,
+     0
+    ],
+    [
+     "SÅGAR",
+     11,
+     0
+    ],
+    [
+     "ÅRSAG",
+     11,
+     0
+    ],
+    [
+     "GRÅD",
+     10,
+     0
+    ],
+    [
+     "GÅRD",
+     10,
+     0
+    ],
+    [
+     "RADSÅ",
+     10,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "SMØRBRØD",
+   "filters": {},
+   "count": 40,
+   "set_sha256": "5e37dcb6c861dd55452d5bbe6d7dfddd24ac8484e9b4055c9f274b897ccd5abf",
+   "top": [
+    [
+     "RØMØS",
+     15,
+     0
+    ],
+    [
+     "RØMØ",
+     13,
+     0
+    ],
+    [
+     "DRØMS",
+     13,
+     0
+    ],
+    [
+     "BRØDS",
+     12,
+     0
+    ],
+    [
+     "DRØM",
+     11,
+     0
+    ],
+    [
+     "RØDM",
+     11,
+     0
+    ],
+    [
+     "SMØR",
+     11,
+     0
+    ],
+    [
+     "DØM",
+     10,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "AABBCCD",
+   "filters": {},
+   "count": 10,
+   "set_sha256": "601c63f2cee67886b7010674a458e84a6a3c219cf2c5e5d6331462f2a72a4cb4",
+   "top": [
+    [
+     "ABC",
+     12,
+     0
+    ],
+    [
+     "CAD",
+     11,
+     0
+    ],
+    [
+     "CD",
+     10,
+     0
+    ],
+    [
+     "BAD",
+     6,
+     0
+    ],
+    [
+     "DAB",
+     6,
+     0
+    ],
+    [
+     "DB",
+     5,
+     0
+    ],
+    [
+     "AB",
+     4,
+     0
+    ],
+    [
+     "BA",
+     4,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "EENNRRT",
+   "filters": {},
+   "count": 41,
+   "set_sha256": "d6c5d4589744d2ce68f3a7d8a3dbd56147dbef7e229204ba6827cc099ed56984",
+   "top": [
+    [
+     "ENTRER",
+     7,
+     0
+    ],
+    [
+     "RENTEN",
+     7,
+     0
+    ],
+    [
+     "RENTER",
+     7,
+     0
+    ],
+    [
+     "TERNEN",
+     7,
+     0
+    ],
+    [
+     "TERNER",
+     7,
+     0
+    ],
+    [
+     "ENTEN",
+     6,
+     0
+    ],
+    [
+     "ENTRE",
+     6,
+     0
+    ],
+    [
+     "RENTE",
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "ANNANAS",
+   "filters": {},
+   "count": 6,
+   "set_sha256": "f7f93143e611d8c87f22139fa40211e96f51ae7231e4f58acea09d66566cac45",
+   "top": [
+    [
+     "ANANAS",
+     7,
+     0
+    ],
+    [
+     "NAS",
+     4,
+     0
+    ],
+    [
+     "NNS",
+     4,
+     0
+    ],
+    [
+     "AS",
+     3,
+     0
+    ],
+    [
+     "AN",
+     2,
+     0
+    ],
+    [
+     "NN",
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "?",
+   "filters": {},
+   "count": 0,
+   "set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "top": []
+  },
+  {
+   "letters": "??",
+   "filters": {},
+   "count": 0,
+   "set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "top": []
+  },
+  {
+   "letters": "QQQ",
+   "filters": {},
+   "count": 0,
+   "set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "top": []
+  },
+  {
+   "letters": "X?",
+   "filters": {},
+   "count": 2,
+   "set_sha256": "9a32886811e1a2c8d1aa95a6db304c5840474d7c650e74fad6c6673693126322",
+   "top": [
+    [
+     "FX",
+     3,
+     1
+    ],
+    [
+     "EX",
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "letters": "ZIGZAG?",
+   "filters": {},
+   "count": 134,
+   "set_sha256": "f969fcdf63918d297b9746c5059280234073066183f18fed497ebfd2f67c2f42",
+   "top": [
+    [
+     "ZIGZAG",
+     28,
+     0
+    ],
+    [
+     "ZIGZAGS",
+     21,
+     1
+    ],
+    [
+     "PIZZA",
+     17,
+     1
+    ],
+    [
+     "JAZZ",
+     14,
+     1
+    ],
+    [
+     "GIGA",
+     10,
+     0
+    ],
+    [
+     "GIG",
+     9,
+     0
+    ],
+    [
+     "GIGS",
+     8,
+     1
+    ],
+    [
+     "GIGT",
+     8,
+     1
+    ]
+   ]
+  },
+  {
+   "letters": "ABCDEFGHIJKLMNO",
+   "filters": {},
+   "count": 1222,
+   "set_sha256": "0eb8d2c7e986644603e3fb1e3956d67bab98f7abb5b4986ad6ab814bdfc9498b",
+   "top": [
+    [
+     "AFHJEMLING",
+     26,
+     0
+    ],
+    [
+     "MANCHEGO",
+     24,
+     0
+    ],
+    [
+     "BOLIGHAJEN",
+     24,
+     0
+    ],
+    [
+     "FEMDOBLING",
+     24,
+     0
+    ],
+    [
+     "HACKING",
+     23,
+     0
+    ],
+    [
+     "BACKING",
+     22,
+     0
+    ],
+    [
+     "BOLIGHAJ",
+     22,
+     0
+    ],
+    [
+     "FLAMENCO",
+     22,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOES",
+   "filters": {
+    "sortBy": "length"
+   },
+   "count": 192,
+   "set_sha256": "7a7c6e5bc5cdd65058ca1e9edac7f6ace5f9c817885428f7fd855c7d9770befe",
+   "top": [
+    [
+     "NÆREST",
+     11,
+     0
+    ],
+    [
+     "NÆSTER",
+     11,
+     0
+    ],
+    [
+     "SNÆRET",
+     11,
+     0
+    ],
+    [
+     "STÆREN",
+     11,
+     0
+    ],
+    [
+     "TRÆNES",
+     11,
+     0
+    ],
+    [
+     "ÆONERS",
+     11,
+     0
+    ],
+    [
+     "ÆRTENS",
+     11,
+     0
+    ],
+    [
+     "NESTOR",
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOES",
+   "filters": {
+    "sortBy": "alpha"
+   },
+   "count": 192,
+   "set_sha256": "7a7c6e5bc5cdd65058ca1e9edac7f6ace5f9c817885428f7fd855c7d9770befe",
+   "top": [
+    [
+     "EN",
+     2,
+     0
+    ],
+    [
+     "ENS",
+     4,
+     0
+    ],
+    [
+     "ENTR",
+     5,
+     0
+    ],
+    [
+     "ER",
+     2,
+     0
+    ],
+    [
+     "EROS",
+     6,
+     0
+    ],
+    [
+     "EROT",
+     6,
+     0
+    ],
+    [
+     "EROTS",
+     8,
+     0
+    ],
+    [
+     "ERTS",
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOE?",
+   "filters": {
+    "sortBy": "length"
+   },
+   "count": 914,
+   "set_sha256": "3463676c0e7e9c29888c3b256efcca566c94f00c45b42de84e08cb5009bef7e4",
+   "top": [
+    [
+     "MONETÆR",
+     11,
+     1
+    ],
+    [
+     "OPTRÆNE",
+     11,
+     1
+    ],
+    [
+     "TROKÆEN",
+     10,
+     1
+    ],
+    [
+     "OPTRÆN",
+     10,
+     1
+    ],
+    [
+     "MORÆNE",
+     9,
+     1
+    ],
+    [
+     "NÆRMET",
+     9,
+     1
+    ],
+    [
+     "PÆONER",
+     9,
+     1
+    ],
+    [
+     "TJÆREN",
+     9,
+     1
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOE?",
+   "filters": {
+    "sortBy": "alpha"
+   },
+   "count": 914,
+   "set_sha256": "3463676c0e7e9c29888c3b256efcca566c94f00c45b42de84e08cb5009bef7e4",
+   "top": [
+    [
+     "AE",
+     1,
+     1
+    ],
+    [
+     "AER",
+     2,
+     1
+    ],
+    [
+     "AET",
+     2,
+     1
+    ],
+    [
+     "AN",
+     1,
+     1
+    ],
+    [
+     "ANE",
+     2,
+     1
+    ],
+    [
+     "ANER",
+     3,
+     1
+    ],
+    [
+     "ANET",
+     3,
+     1
+    ],
+    [
+     "ANRET",
+     4,
+     1
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOES",
+   "filters": {
+    "lengthMode": "exact",
+    "exactLength": 5
+   },
+   "count": 54,
+   "set_sha256": "c5a8b6c25fc04c163ffc596ff1f422297e9524cd466e0e089cd57e1220e4c121",
+   "top": [
+    [
+     "NÆETS",
+     10,
+     0
+    ],
+    [
+     "NÆSTE",
+     10,
+     0
+    ],
+    [
+     "RESÆT",
+     10,
+     0
+    ],
+    [
+     "RÆSET",
+     10,
+     0
+    ],
+    [
+     "RÆSON",
+     10,
+     0
+    ],
+    [
+     "SNÆRT",
+     10,
+     0
+    ],
+    [
+     "STÆRE",
+     10,
+     0
+    ],
+    [
+     "SÆTER",
+     10,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOE?",
+   "filters": {
+    "lengthMode": "range",
+    "minLength": 6,
+    "maxLength": 8
+   },
+   "count": 89,
+   "set_sha256": "3c82f0de8d4b081681becb247d5c2d059c8cfd4a3b0acc308b7b200724eeda26",
+   "top": [
+    [
+     "MONETÆR",
+     11,
+     1
+    ],
+    [
+     "OPTRÆNE",
+     11,
+     1
+    ],
+    [
+     "OPTRÆN",
+     10,
+     1
+    ],
+    [
+     "TROKÆEN",
+     10,
+     1
+    ],
+    [
+     "MORÆNE",
+     9,
+     1
+    ],
+    [
+     "NÆRMET",
+     9,
+     1
+    ],
+    [
+     "PÆONER",
+     9,
+     1
+    ],
+    [
+     "TJÆREN",
+     9,
+     1
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOE?",
+   "filters": {
+    "lengthMode": "range",
+    "minLength": 7
+   },
+   "count": 3,
+   "set_sha256": "6b7a1d4e08af569ad83afff014b8bd2e6ef1d7ea829cf69da00c4735838f819b",
+   "top": [
+    [
+     "MONETÆR",
+     11,
+     1
+    ],
+    [
+     "OPTRÆNE",
+     11,
+     1
+    ],
+    [
+     "TROKÆEN",
+     10,
+     1
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOES",
+   "filters": {
+    "boardPattern": "M*"
+   },
+   "count": 48,
+   "set_sha256": "b8cc67819dcf8a3969319aca233bf681d67de511799344499d0055a35d611ab9",
+   "top": [
+    [
+     "MONETÆR",
+     15,
+     0
+    ],
+    [
+     "MORÆNES",
+     15,
+     0
+    ],
+    [
+     "MÆRSET",
+     14,
+     0
+    ],
+    [
+     "MORÆNE",
+     13,
+     0
+    ],
+    [
+     "MÆRENS",
+     13,
+     0
+    ],
+    [
+     "MENTORS",
+     13,
+     0
+    ],
+    [
+     "MONSTER",
+     13,
+     0
+    ],
+    [
+     "MONSTRE",
+     13,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOES",
+   "filters": {
+    "boardPattern": "*D"
+   },
+   "count": 23,
+   "set_sha256": "60849f870101f1430aca4d046b2ffcee291d86f715274a050cb8222b0cc7924d",
+   "top": [
+    [
+     "NÆSEROD",
+     13,
+     0
+    ],
+    [
+     "TRÆD",
+     9,
+     0
+    ],
+    [
+     "TÆND",
+     9,
+     0
+    ],
+    [
+     "SÆD",
+     8,
+     0
+    ],
+    [
+     "STOD",
+     8,
+     0
+    ],
+    [
+     "STRED",
+     8,
+     0
+    ],
+    [
+     "RÆD",
+     7,
+     0
+    ],
+    [
+     "STED",
+     7,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOES",
+   "filters": {
+    "boardPattern": "..A*"
+   },
+   "count": 20,
+   "set_sha256": "88eedcae6ccab64778054dd98eb7de27d389f4ac9529903385275ca6fde46b55",
+   "top": [
+    [
+     "ÆTANS",
+     10,
+     0
+    ],
+    [
+     "ÆRAENS",
+     10,
+     0
+    ],
+    [
+     "ÆRAS",
+     8,
+     0
+    ],
+    [
+     "ÆTAN",
+     8,
+     0
+    ],
+    [
+     "ÆRAEN",
+     8,
+     0
+    ],
+    [
+     "STAREN",
+     8,
+     0
+    ],
+    [
+     "TRANES",
+     8,
+     0
+    ],
+    [
+     "TSAREN",
+     8,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOES",
+   "filters": {
+    "boardPattern": "M..GE*"
+   },
+   "count": 7,
+   "set_sha256": "45c6e0285ca3260b44d661c5deeb01b00c2a18898836b4f08187351a9fce050f",
+   "top": [
+    [
+     "MÆNGES",
+     15,
+     0
+    ],
+    [
+     "MÆNGET",
+     15,
+     0
+    ],
+    [
+     "MÆNGER",
+     14,
+     0
+    ],
+    [
+     "MORGENS",
+     14,
+     0
+    ],
+    [
+     "MÆNGE",
+     13,
+     0
+    ],
+    [
+     "MORGES",
+     13,
+     0
+    ],
+    [
+     "MORGEN",
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "RST?NE",
+   "filters": {
+    "boardPattern": "..E*"
+   },
+   "count": 344,
+   "set_sha256": "6b921882dd6a8ef4a6007e956ae09329401fd0302876e026076bcdf572dc3803",
+   "top": [
+    [
+     "SNERTE",
+     8,
+     0
+    ],
+    [
+     "STENER",
+     8,
+     0
+    ],
+    [
+     "TRENSE",
+     8,
+     0
+    ],
+    [
+     "PRENTES",
+     8,
+     1
+    ],
+    [
+     "PRESENT",
+     8,
+     1
+    ],
+    [
+     "SLENTRE",
+     8,
+     1
+    ],
+    [
+     "SMERTEN",
+     8,
+     1
+    ],
+    [
+     "SNERPET",
+     8,
+     1
+    ]
+   ]
+  },
+  {
+   "letters": "RST?NE",
+   "filters": {
+    "boardPattern": "M..E"
+   },
+   "count": 22,
+   "set_sha256": "c3eb9b5861ec1dd3c09fdaf6f3a26327af5c573d2ba524c1d607711152744c05",
+   "top": [
+    [
+     "MENE",
+     7,
+     0
+    ],
+    [
+     "MERE",
+     7,
+     0
+    ],
+    [
+     "MYTE",
+     7,
+     1
+    ],
+    [
+     "MÅSE",
+     7,
+     1
+    ],
+    [
+     "MEJE",
+     6,
+     1
+    ],
+    [
+     "MEME",
+     6,
+     1
+    ],
+    [
+     "MUSE",
+     6,
+     1
+    ],
+    [
+     "MYRE",
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOE?",
+   "filters": {
+    "boardPattern": "*ING*"
+   },
+   "count": 194,
+   "set_sha256": "de3d334d61ea7fce56dd6186074587420c3c2b4f56c76547dce135d27be09030",
+   "top": [
+    [
+     "OPTRÆNING",
+     17,
+     1
+    ],
+    [
+     "TÆRINGEN",
+     16,
+     0
+    ],
+    [
+     "MÆTNINGER",
+     16,
+     1
+    ],
+    [
+     "TJÆRINGEN",
+     16,
+     1
+    ],
+    [
+     "TÆMNINGER",
+     16,
+     1
+    ],
+    [
+     "VÆRNETING",
+     16,
+     1
+    ],
+    [
+     "TRÆNING",
+     15,
+     0
+    ],
+    [
+     "GÆTNINGER",
+     15,
+     1
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOE?",
+   "filters": {
+    "boardPattern": "*Å*"
+   },
+   "count": 185,
+   "set_sha256": "074a72e7fa96facff9b254652806a3d691d3137059fee897db7a912f6ab2f76a",
+   "top": [
+    [
+     "NÅLETRÆ",
+     11,
+     1
+    ],
+    [
+     "OPTÅRNE",
+     11,
+     1
+    ],
+    [
+     "TÅNÆSER",
+     11,
+     1
+    ],
+    [
+     "NÆRPÅ",
+     10,
+     1
+    ],
+    [
+     "OPNÅET",
+     10,
+     1
+    ],
+    [
+     "OPTÅRN",
+     10,
+     1
+    ],
+    [
+     "TÅNÆSE",
+     10,
+     1
+    ],
+    [
+     "GRÅTONE",
+     10,
+     1
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOES",
+   "filters": {
+    "boardPattern": "*ØD"
+   },
+   "count": 5,
+   "set_sha256": "202b88e626983019b1c797db74950242e87e758b7a54d27b3e2ed2c6228fc61e",
+   "top": [
+    [
+     "STØD",
+     10,
+     0
+    ],
+    [
+     "SNØD",
+     9,
+     0
+    ],
+    [
+     "SØD",
+     8,
+     0
+    ],
+    [
+     "NØD",
+     7,
+     0
+    ],
+    [
+     "RØD",
+     7,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOES",
+   "filters": {
+    "boardPattern": "....."
+   },
+   "count": 54,
+   "set_sha256": "c5a8b6c25fc04c163ffc596ff1f422297e9524cd466e0e089cd57e1220e4c121",
+   "top": [
+    [
+     "NÆETS",
+     10,
+     0
+    ],
+    [
+     "NÆSTE",
+     10,
+     0
+    ],
+    [
+     "RESÆT",
+     10,
+     0
+    ],
+    [
+     "RÆSET",
+     10,
+     0
+    ],
+    [
+     "RÆSON",
+     10,
+     0
+    ],
+    [
+     "SNÆRT",
+     10,
+     0
+    ],
+    [
+     "STÆRE",
+     10,
+     0
+    ],
+    [
+     "SÆTER",
+     10,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOES",
+   "filters": {
+    "boardPattern": "*"
+   },
+   "count": 192,
+   "set_sha256": "7a7c6e5bc5cdd65058ca1e9edac7f6ace5f9c817885428f7fd855c7d9770befe",
+   "top": [
+    [
+     "NÆREST",
+     11,
+     0
+    ],
+    [
+     "NÆSTER",
+     11,
+     0
+    ],
+    [
+     "SNÆRET",
+     11,
+     0
+    ],
+    [
+     "STÆREN",
+     11,
+     0
+    ],
+    [
+     "TRÆNES",
+     11,
+     0
+    ],
+    [
+     "ÆONERS",
+     11,
+     0
+    ],
+    [
+     "ÆRTENS",
+     11,
+     0
+    ],
+    [
+     "NÆETS",
+     10,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOES",
+   "filters": {
+    "boardPattern": "S*S*"
+   },
+   "count": 38,
+   "set_sha256": "5a3d61943bc99b528e988b3f074a8707cc79a58e86d889cfa1ea74cb45742062",
+   "top": [
+    [
+     "SÆSONERS",
+     15,
+     0
+    ],
+    [
+     "STÆSES",
+     13,
+     0
+    ],
+    [
+     "SÆSONS",
+     13,
+     0
+    ],
+    [
+     "STÆRENS",
+     13,
+     0
+    ],
+    [
+     "SÆSONER",
+     13,
+     0
+    ],
+    [
+     "STÆRES",
+     12,
+     0
+    ],
+    [
+     "STÆSER",
+     12,
+     0
+    ],
+    [
+     "SÆREST",
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "letters": "TRÆNOES",
+   "filters": {
+    "boardPattern": "QX*"
+   },
+   "count": 0,
+   "set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "top": []
+  },
+  {
+   "letters": "TRÆNOE?",
+   "filters": {
+    "boardPattern": "..A*",
+    "lengthMode": "exact",
+    "exactLength": 6,
+    "sortBy": "length"
+   },
+   "count": 19,
+   "set_sha256": "d4e6a23138cabb15fbc073b7539dbb3740ec800a56f738c099e078b20c3da91d",
+   "top": [
+    [
+     "ÆTANOL",
+     8,
+     1
+    ],
+    [
+     "COATER",
+     7,
+     1
+    ],
+    [
+     "ÆTANET",
+     7,
+     1
+    ],
+    [
+     "GRANET",
+     6,
+     1
+    ],
+    [
+     "GRATEN",
+     6,
+     1
+    ],
+    [
+     "OMANER",
+     6,
+     1
+    ],
+    [
+     "ORALEN",
+     6,
+     1
+    ],
+    [
+     "ORANGE",
+     6,
+     1
+    ]
+   ]
+  }
+ ]
+}

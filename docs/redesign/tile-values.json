@@ -1,0 +1,861 @@
+{
+ "da": {
+  "values": {
+   "A": 1,
+   "B": 3,
+   "C": 8,
+   "D": 2,
+   "E": 1,
+   "F": 3,
+   "G": 3,
+   "H": 4,
+   "I": 3,
+   "J": 4,
+   "K": 3,
+   "L": 2,
+   "M": 4,
+   "N": 1,
+   "O": 2,
+   "P": 4,
+   "R": 1,
+   "S": 2,
+   "T": 2,
+   "U": 3,
+   "V": 4,
+   "X": 8,
+   "Y": 4,
+   "Z": 9,
+   "Æ": 4,
+   "Ø": 4,
+   "Å": 4
+  },
+  "counts": {
+   "A": 7,
+   "B": 4,
+   "C": 2,
+   "D": 5,
+   "E": 9,
+   "F": 3,
+   "G": 3,
+   "H": 2,
+   "I": 4,
+   "J": 2,
+   "K": 4,
+   "L": 5,
+   "M": 3,
+   "N": 7,
+   "O": 5,
+   "P": 2,
+   "R": 7,
+   "S": 6,
+   "T": 6,
+   "U": 3,
+   "V": 3,
+   "X": 1,
+   "Y": 2,
+   "Z": 1,
+   "Æ": 2,
+   "Ø": 2,
+   "Å": 2
+  },
+  "jokers": 2,
+  "total_tiles": 104,
+  "rack_size": 7,
+  "all_tiles_bonus": 40,
+  "sources": [
+   {
+    "url": "https://wordfeud.com/wf/help",
+    "what": "Wordfeud officiel hjaelpeside, sektion Tile distribution, fanen Danish; blanke brikker 0 point; 7 brikker = 40 point ekstra",
+    "retrieved": "2026-12-23"
+   }
+  ],
+  "diacritics_note": "Æ, Ø og Å er egne brikker (4 point, 2 stk. hver). Q og W findes ikke i den officielle danske brikfordeling (kun via joker).",
+  "disagreements": [],
+  "disagreements_note": "Appens tabel stemmer for alle 27 danske bogstaver (vaerdi). Appens tabel indeholder ikke antal. Appens tabel har ikke Q/W og matcher dermed officiel fordeling.",
+  "second_source": "Ingen uafhaengig kilde fundet: word.tips/wordfeud har ikke vaerdier, thewordfinder.com gav HTTP 403. Officiel kilde bruges alene."
+ },
+ "en": {
+  "values": {
+   "A": 1,
+   "B": 4,
+   "C": 4,
+   "D": 2,
+   "E": 1,
+   "F": 4,
+   "G": 3,
+   "H": 4,
+   "I": 1,
+   "J": 10,
+   "K": 5,
+   "L": 1,
+   "M": 3,
+   "N": 1,
+   "O": 1,
+   "P": 4,
+   "Q": 10,
+   "R": 1,
+   "S": 1,
+   "T": 1,
+   "U": 2,
+   "V": 4,
+   "W": 4,
+   "X": 8,
+   "Y": 4,
+   "Z": 10
+  },
+  "counts": {
+   "A": 10,
+   "B": 2,
+   "C": 2,
+   "D": 5,
+   "E": 12,
+   "F": 2,
+   "G": 3,
+   "H": 3,
+   "I": 9,
+   "J": 1,
+   "K": 1,
+   "L": 4,
+   "M": 2,
+   "N": 6,
+   "O": 7,
+   "P": 2,
+   "Q": 1,
+   "R": 6,
+   "S": 5,
+   "T": 7,
+   "U": 4,
+   "V": 2,
+   "W": 2,
+   "X": 1,
+   "Y": 2,
+   "Z": 1
+  },
+  "jokers": 2,
+  "total_tiles": 104,
+  "rack_size": 7,
+  "all_tiles_bonus": 40,
+  "sources": [
+   {
+    "url": "https://wordfeud.com/wf/help",
+    "what": "Wordfeud officiel hjaelpeside, sektion Tile distribution, fanen English; blanke brikker 0 point; 7 brikker = 40 point ekstra",
+    "retrieved": "2026-12-23"
+   }
+  ],
+  "diacritics_note": "Ingen diakritiske brikker i fordelingen.",
+  "disagreements": [
+   {
+    "letter": "B",
+    "app_value": 3,
+    "official_value": 4,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "C",
+    "app_value": 8,
+    "official_value": 4,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "F",
+    "app_value": 3,
+    "official_value": 4,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "I",
+    "app_value": 3,
+    "official_value": 1,
+    "official_count": 9,
+    "note": "point afviger"
+   },
+   {
+    "letter": "J",
+    "app_value": 4,
+    "official_value": 10,
+    "official_count": 1,
+    "note": "point afviger"
+   },
+   {
+    "letter": "K",
+    "app_value": 3,
+    "official_value": 5,
+    "official_count": 1,
+    "note": "point afviger"
+   },
+   {
+    "letter": "L",
+    "app_value": 2,
+    "official_value": 1,
+    "official_count": 4,
+    "note": "point afviger"
+   },
+   {
+    "letter": "M",
+    "app_value": 4,
+    "official_value": 3,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "O",
+    "app_value": 2,
+    "official_value": 1,
+    "official_count": 7,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Q",
+    "app_value": null,
+    "official_value": 10,
+    "official_count": 1,
+    "note": "point afviger"
+   },
+   {
+    "letter": "S",
+    "app_value": 2,
+    "official_value": 1,
+    "official_count": 5,
+    "note": "point afviger"
+   },
+   {
+    "letter": "T",
+    "app_value": 2,
+    "official_value": 1,
+    "official_count": 7,
+    "note": "point afviger"
+   },
+   {
+    "letter": "U",
+    "app_value": 3,
+    "official_value": 2,
+    "official_count": 4,
+    "note": "point afviger"
+   },
+   {
+    "letter": "W",
+    "app_value": null,
+    "official_value": 4,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Z",
+    "app_value": 9,
+    "official_value": 10,
+    "official_count": 1,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Å",
+    "app_value": 4,
+    "official_value": null,
+    "official_count": null,
+    "note": "bogstavet findes ikke i officiel fordeling"
+   },
+   {
+    "letter": "Æ",
+    "app_value": 4,
+    "official_value": null,
+    "official_count": null,
+    "note": "bogstavet findes ikke i officiel fordeling"
+   },
+   {
+    "letter": "Ø",
+    "app_value": 4,
+    "official_value": null,
+    "official_count": null,
+    "note": "bogstavet findes ikke i officiel fordeling"
+   }
+  ],
+  "disagreements_note": "Appens faelles dansk-tabel bruges til alle sprog; afvigelserne er listet i disagreements (appens vaerdi mod officiel).",
+  "second_source": "Ingen uafhaengig kilde fundet: word.tips/wordfeud har ikke vaerdier, thewordfinder.com gav HTTP 403. Officiel kilde bruges alene."
+ },
+ "sv": {
+  "values": {
+   "A": 1,
+   "B": 3,
+   "C": 8,
+   "D": 1,
+   "E": 1,
+   "F": 3,
+   "G": 2,
+   "H": 3,
+   "I": 1,
+   "J": 7,
+   "K": 3,
+   "L": 2,
+   "M": 3,
+   "N": 1,
+   "O": 2,
+   "P": 4,
+   "R": 1,
+   "S": 1,
+   "T": 1,
+   "U": 4,
+   "V": 3,
+   "X": 8,
+   "Y": 7,
+   "Z": 8,
+   "Å": 4,
+   "Ä": 4,
+   "Ö": 4
+  },
+  "counts": {
+   "A": 9,
+   "B": 2,
+   "C": 1,
+   "D": 5,
+   "E": 8,
+   "F": 2,
+   "G": 3,
+   "H": 2,
+   "I": 5,
+   "J": 1,
+   "K": 3,
+   "L": 5,
+   "M": 3,
+   "N": 6,
+   "O": 6,
+   "P": 2,
+   "R": 8,
+   "S": 8,
+   "T": 9,
+   "U": 3,
+   "V": 2,
+   "X": 1,
+   "Y": 1,
+   "Z": 1,
+   "Å": 2,
+   "Ä": 2,
+   "Ö": 2
+  },
+  "jokers": 2,
+  "total_tiles": 104,
+  "rack_size": 7,
+  "all_tiles_bonus": 40,
+  "sources": [
+   {
+    "url": "https://wordfeud.com/wf/help",
+    "what": "Wordfeud officiel hjaelpeside, sektion Tile distribution, fanen Swedish; blanke brikker 0 point; 7 brikker = 40 point ekstra",
+    "retrieved": "2026-12-23"
+   }
+  ],
+  "diacritics_note": "Å, Ä og Ö er egne brikker (4 point, 2 stk. hver). Ingen Q og W i fordelingen (kun via joker). É/À osv. har ingen egen brik; hvordan de behandles er ukendt.",
+  "disagreements": [
+   {
+    "letter": "D",
+    "app_value": 2,
+    "official_value": 1,
+    "official_count": 5,
+    "note": "point afviger"
+   },
+   {
+    "letter": "G",
+    "app_value": 3,
+    "official_value": 2,
+    "official_count": 3,
+    "note": "point afviger"
+   },
+   {
+    "letter": "H",
+    "app_value": 4,
+    "official_value": 3,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "I",
+    "app_value": 3,
+    "official_value": 1,
+    "official_count": 5,
+    "note": "point afviger"
+   },
+   {
+    "letter": "J",
+    "app_value": 4,
+    "official_value": 7,
+    "official_count": 1,
+    "note": "point afviger"
+   },
+   {
+    "letter": "M",
+    "app_value": 4,
+    "official_value": 3,
+    "official_count": 3,
+    "note": "point afviger"
+   },
+   {
+    "letter": "S",
+    "app_value": 2,
+    "official_value": 1,
+    "official_count": 8,
+    "note": "point afviger"
+   },
+   {
+    "letter": "T",
+    "app_value": 2,
+    "official_value": 1,
+    "official_count": 9,
+    "note": "point afviger"
+   },
+   {
+    "letter": "U",
+    "app_value": 3,
+    "official_value": 4,
+    "official_count": 3,
+    "note": "point afviger"
+   },
+   {
+    "letter": "V",
+    "app_value": 4,
+    "official_value": 3,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Y",
+    "app_value": 4,
+    "official_value": 7,
+    "official_count": 1,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Z",
+    "app_value": 9,
+    "official_value": 8,
+    "official_count": 1,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Ä",
+    "app_value": null,
+    "official_value": 4,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Æ",
+    "app_value": 4,
+    "official_value": null,
+    "official_count": null,
+    "note": "bogstavet findes ikke i officiel fordeling"
+   },
+   {
+    "letter": "Ö",
+    "app_value": null,
+    "official_value": 4,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Ø",
+    "app_value": 4,
+    "official_value": null,
+    "official_count": null,
+    "note": "bogstavet findes ikke i officiel fordeling"
+   }
+  ],
+  "disagreements_note": "Appens faelles dansk-tabel bruges til alle sprog; afvigelserne er listet i disagreements (appens vaerdi mod officiel).",
+  "second_source": "Ingen uafhaengig kilde fundet: word.tips/wordfeud har ikke vaerdier, thewordfinder.com gav HTTP 403. Officiel kilde bruges alene."
+ },
+ "nl": {
+  "values": {
+   "A": 1,
+   "B": 4,
+   "C": 5,
+   "D": 2,
+   "E": 1,
+   "F": 4,
+   "G": 3,
+   "H": 4,
+   "I": 2,
+   "J": 4,
+   "K": 3,
+   "L": 3,
+   "M": 3,
+   "N": 1,
+   "O": 1,
+   "P": 4,
+   "Q": 10,
+   "R": 2,
+   "S": 2,
+   "T": 2,
+   "U": 2,
+   "V": 4,
+   "W": 5,
+   "X": 8,
+   "Y": 8,
+   "Z": 5
+  },
+  "counts": {
+   "A": 7,
+   "B": 2,
+   "C": 2,
+   "D": 5,
+   "E": 18,
+   "F": 2,
+   "G": 3,
+   "H": 2,
+   "I": 4,
+   "J": 2,
+   "K": 3,
+   "L": 3,
+   "M": 3,
+   "N": 11,
+   "O": 6,
+   "P": 2,
+   "Q": 1,
+   "R": 5,
+   "S": 5,
+   "T": 5,
+   "U": 3,
+   "V": 2,
+   "W": 2,
+   "X": 1,
+   "Y": 1,
+   "Z": 2
+  },
+  "jokers": 2,
+  "total_tiles": 104,
+  "rack_size": 7,
+  "all_tiles_bonus": 40,
+  "sources": [
+   {
+    "url": "https://wordfeud.com/wf/help",
+    "what": "Wordfeud officiel hjaelpeside, sektion Tile distribution, fanen Dutch; blanke brikker 0 point; 7 brikker = 40 point ekstra",
+    "retrieved": "2026-12-23"
+   }
+  ],
+  "diacritics_note": "Ingen diakritiske brikker i fordelingen. Hvordan Ë/É/Ï i ordlisten mappes til basisbogstav er IKKE dokumenteret i de fundne kilder (ukendt).",
+  "disagreements": [
+   {
+    "letter": "B",
+    "app_value": 3,
+    "official_value": 4,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "C",
+    "app_value": 8,
+    "official_value": 5,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "F",
+    "app_value": 3,
+    "official_value": 4,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "I",
+    "app_value": 3,
+    "official_value": 2,
+    "official_count": 4,
+    "note": "point afviger"
+   },
+   {
+    "letter": "L",
+    "app_value": 2,
+    "official_value": 3,
+    "official_count": 3,
+    "note": "point afviger"
+   },
+   {
+    "letter": "M",
+    "app_value": 4,
+    "official_value": 3,
+    "official_count": 3,
+    "note": "point afviger"
+   },
+   {
+    "letter": "O",
+    "app_value": 2,
+    "official_value": 1,
+    "official_count": 6,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Q",
+    "app_value": null,
+    "official_value": 10,
+    "official_count": 1,
+    "note": "point afviger"
+   },
+   {
+    "letter": "R",
+    "app_value": 1,
+    "official_value": 2,
+    "official_count": 5,
+    "note": "point afviger"
+   },
+   {
+    "letter": "U",
+    "app_value": 3,
+    "official_value": 2,
+    "official_count": 3,
+    "note": "point afviger"
+   },
+   {
+    "letter": "W",
+    "app_value": null,
+    "official_value": 5,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Y",
+    "app_value": 4,
+    "official_value": 8,
+    "official_count": 1,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Z",
+    "app_value": 9,
+    "official_value": 5,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Å",
+    "app_value": 4,
+    "official_value": null,
+    "official_count": null,
+    "note": "bogstavet findes ikke i officiel fordeling"
+   },
+   {
+    "letter": "Æ",
+    "app_value": 4,
+    "official_value": null,
+    "official_count": null,
+    "note": "bogstavet findes ikke i officiel fordeling"
+   },
+   {
+    "letter": "Ø",
+    "app_value": 4,
+    "official_value": null,
+    "official_count": null,
+    "note": "bogstavet findes ikke i officiel fordeling"
+   }
+  ],
+  "disagreements_note": "Appens faelles dansk-tabel bruges til alle sprog; afvigelserne er listet i disagreements (appens vaerdi mod officiel).",
+  "second_source": "Ingen uafhaengig kilde fundet: word.tips/wordfeud har ikke vaerdier, thewordfinder.com gav HTTP 403. Officiel kilde bruges alene."
+ },
+ "pt": {
+  "values": {
+   "A": 1,
+   "B": 4,
+   "C": 2,
+   "Ç": 3,
+   "D": 2,
+   "E": 1,
+   "F": 5,
+   "G": 4,
+   "H": 4,
+   "I": 1,
+   "J": 6,
+   "L": 2,
+   "M": 1,
+   "N": 3,
+   "O": 1,
+   "P": 2,
+   "Q": 8,
+   "R": 1,
+   "S": 2,
+   "T": 2,
+   "U": 2,
+   "V": 4,
+   "X": 10,
+   "Z": 10
+  },
+  "counts": {
+   "A": 12,
+   "B": 3,
+   "C": 3,
+   "Ç": 2,
+   "D": 4,
+   "E": 10,
+   "F": 2,
+   "G": 2,
+   "H": 2,
+   "I": 9,
+   "J": 2,
+   "L": 4,
+   "M": 5,
+   "N": 3,
+   "O": 9,
+   "P": 3,
+   "Q": 1,
+   "R": 5,
+   "S": 7,
+   "T": 4,
+   "U": 6,
+   "V": 2,
+   "X": 1,
+   "Z": 1
+  },
+  "jokers": 2,
+  "total_tiles": 104,
+  "rack_size": 7,
+  "all_tiles_bonus": 40,
+  "sources": [
+   {
+    "url": "https://wordfeud.com/wf/help",
+    "what": "Wordfeud officiel hjaelpeside, sektion Tile distribution, fanen Portuguese; blanke brikker 0 point; 7 brikker = 40 point ekstra",
+    "retrieved": "2026-12-23"
+   }
+  ],
+  "diacritics_note": "Ç er egen brik (3 point, 2 stk.). Der er ingen brikker til Á/Ã/É/Ê/Ó/Õ m.fl., og K, W og Y findes ikke; om accentbogstaver mappes til basisbogstav er IKKE dokumenteret (ukendt).",
+  "disagreements": [
+   {
+    "letter": "B",
+    "app_value": 3,
+    "official_value": 4,
+    "official_count": 3,
+    "note": "point afviger"
+   },
+   {
+    "letter": "C",
+    "app_value": 8,
+    "official_value": 2,
+    "official_count": 3,
+    "note": "point afviger"
+   },
+   {
+    "letter": "F",
+    "app_value": 3,
+    "official_value": 5,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "G",
+    "app_value": 3,
+    "official_value": 4,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "I",
+    "app_value": 3,
+    "official_value": 1,
+    "official_count": 9,
+    "note": "point afviger"
+   },
+   {
+    "letter": "J",
+    "app_value": 4,
+    "official_value": 6,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "K",
+    "app_value": 3,
+    "official_value": null,
+    "official_count": null,
+    "note": "bogstavet findes ikke i officiel fordeling"
+   },
+   {
+    "letter": "M",
+    "app_value": 4,
+    "official_value": 1,
+    "official_count": 5,
+    "note": "point afviger"
+   },
+   {
+    "letter": "N",
+    "app_value": 1,
+    "official_value": 3,
+    "official_count": 3,
+    "note": "point afviger"
+   },
+   {
+    "letter": "O",
+    "app_value": 2,
+    "official_value": 1,
+    "official_count": 9,
+    "note": "point afviger"
+   },
+   {
+    "letter": "P",
+    "app_value": 4,
+    "official_value": 2,
+    "official_count": 3,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Q",
+    "app_value": null,
+    "official_value": 8,
+    "official_count": 1,
+    "note": "point afviger"
+   },
+   {
+    "letter": "U",
+    "app_value": 3,
+    "official_value": 2,
+    "official_count": 6,
+    "note": "point afviger"
+   },
+   {
+    "letter": "X",
+    "app_value": 8,
+    "official_value": 10,
+    "official_count": 1,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Y",
+    "app_value": 4,
+    "official_value": null,
+    "official_count": null,
+    "note": "bogstavet findes ikke i officiel fordeling"
+   },
+   {
+    "letter": "Z",
+    "app_value": 9,
+    "official_value": 10,
+    "official_count": 1,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Å",
+    "app_value": 4,
+    "official_value": null,
+    "official_count": null,
+    "note": "bogstavet findes ikke i officiel fordeling"
+   },
+   {
+    "letter": "Æ",
+    "app_value": 4,
+    "official_value": null,
+    "official_count": null,
+    "note": "bogstavet findes ikke i officiel fordeling"
+   },
+   {
+    "letter": "Ç",
+    "app_value": null,
+    "official_value": 3,
+    "official_count": 2,
+    "note": "point afviger"
+   },
+   {
+    "letter": "Ø",
+    "app_value": 4,
+    "official_value": null,
+    "official_count": null,
+    "note": "bogstavet findes ikke i officiel fordeling"
+   }
+  ],
+  "disagreements_note": "Appens faelles dansk-tabel bruges til alle sprog; afvigelserne er listet i disagreements (appens vaerdi mod officiel).",
+  "second_source": "Ingen uafhaengig kilde fundet: word.tips/wordfeud har ikke vaerdier, thewordfinder.com gav HTTP 403. Officiel kilde bruges alene."
+ }
+}

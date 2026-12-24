@@ -1,0 +1,43 @@
+# Siden og modtageren. Ligger som egen app på NAS'en. Mapperne laves og fyldes af scripts/udgiv.sh.
+services:
+  side:
+    image: nginx:alpine
+    entrypoint: ["nginx", "-c", "/konf/nginx.conf", "-g", "daemon off;"]
+    user: "101:101"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    volumes:
+      - /mnt/ssd/Apps/wordfeud-web/udgaver:/www:ro
+      - /mnt/ssd/Apps/wordfeud-web/konf:/konf:ro
+    ports: ["8090:8080"]
+    networks: [ude, inde]
+    healthcheck: { test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/version.json"], interval: 30s, timeout: 5s, retries: 3 }
+    mem_limit: 128m
+    pids_limit: 64
+    restart: unless-stopped
+  modtager:
+    image: gcr.io/distroless/nodejs24-debian13:nonroot   # ingen skal og ingen andre programmer end node
+    command: ["--permission", "--allow-fs-read=/app", "--allow-fs-read=/www", "--allow-fs-read=/base", "--allow-fs-write=/base", "/app/server/modtager.mjs"]
+    environment:
+      SIDE: /www/nu
+      BASE: /base/ord.db
+      EJER_HASH_FIL: /app/EJER_HASH
+      ORIGINS: https://wordfeud.jonasvindahl.dev https://wordfeud.jonasvindahl.dk
+      NODE_NO_WARNINGS: "1"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - /mnt/ssd/Apps/wordfeud-web/udgaver:/www:ro
+      - /mnt/ssd/Apps/wordfeud-web/modtager:/app:ro
+      - /mnt/ssd/Apps/wordfeud-web/base:/base
+    networks: [inde]
+    healthcheck: { test: ["CMD", "/nodejs/bin/node", "-e", "fetch('http://127.0.0.1:8080/api/meld?sprog=da').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"], interval: 60s, timeout: 5s, retries: 3 }
+    mem_limit: 192m
+    pids_limit: 64
+    restart: unless-stopped
+networks:
+  ude: {}
+  inde: { internal: true }   # modtageren kan ikke nå internettet eller resten af huset

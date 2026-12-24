@@ -1,0 +1,40 @@
+{
+ "dato": "2026-12-24T05:43:15.617Z",
+ "udgave": "943bfca1c1a4",
+ "maskine": "12th Gen Intel(R) Core(TM) i5-12500",
+ "vilkår": "Chromium headless, 390x664, processor 4 gange langsommere, 1,6 Mbit/s og 150 ms ved første besøg, 7 gentagelser",
+ "gammel": {
+  "første besøg til første ord, ms, median": 7754,
+  "alle målinger": "8205 7688 7986 7576 7881 7754 7565",
+  "overført første besøg, kB": 1027.4,
+  "heraf ordbog, kB": 978.8,
+  "forespørgsler": 13,
+  "søgning til ord på skærmen, ms, p50": 687.7,
+  "p95": 717.6,
+  "antal søgninger": 10,
+  "layout-shift ved åbning": 0,
+  "åbnet igen uden net til første ord, ms, median": "virker ikke"
+ },
+ "ny": {
+  "første besøg til første ord, ms, median": 3295,
+  "alle målinger": "3317 3285 3295 3303 3288 3314 3287",
+  "overført første besøg, kB": 408,
+  "heraf ordbog, kB": 321.5,
+  "forespørgsler": 16,
+  "søgning til ord på skærmen, ms, p50": 10.3,
+  "p95": 21.1,
+  "antal søgninger": 70,
+  "tryk til tegnet er malet, ms, p95": 10.7,
+  "layout-shift ved åbning": 0,
+  "layout-shift ved rigtige tastetryk": 0,
+  "workerens hukommelse med ordbog og søgning, MB": 8.6,
+  "åbnet igen uden net til første ord, ms, median": 233,
+  "uden net, alle målinger": "235 226 230 233 229 239 250",
+  "layout-shift ved første besøg på langsomt net": {
+   "390x664": 0.0004,
+   "820x1106": 0.0001,
+   "1180x746": 0.0001,
+   "1440x900": 0
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "dato": "2026-12-24T01:52:50.954Z",
+ "maskine": "12th Gen Intel(R) Core(TM) i5-12500",
+ "vilkår": "Node, ikke en telefon og ikke gjort langsommere, 120 søgninger, 403896 ord",
+ "JSON som før": {
+  "pakket, kB": 958.4,
+  "udpakket, kB": 5852.6,
+  "klar, ms": 34.9,
+  "hukommelse, MB": 21.5,
+  "søgning p50, ms": 14.9,
+  "søgning p95, ms": 22.6,
+  "søgninger med andet svar": 0
+ },
+ "wf1, valgt": {
+  "pakket, kB": 321.5,
+  "udpakket, kB": 1482.1,
+  "klar, ms": 25.8,
+  "hukommelse, MB": 9.7,
+  "søgning p50, ms": 1.9,
+  "søgning p95, ms": 4.2,
+  "søgninger med andet svar": 0
+ },
+ "binær graf, prøve": {
+  "pakket, kB": 337.3,
+  "udpakket, kB": 471.7,
+  "klar, ms": 1.8,
+  "hukommelse, MB": 0.9,
+  "søgning p50, ms": 0.1,
+  "søgning p95, ms": 2.9,
+  "søgninger med andet svar": 0
+ }
+}

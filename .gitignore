@@ -99,3 +99,25 @@ out/
 
 # OS generated files
 desktop.ini
+
+# Lokal udgave med alle ordlister. Må ikke lægges ud.
+dist-lokal/
+
+# Skærmbilleder af andres sider, kun til research. Må ikke lægges i et offentligt lager.
+docs/redesign/research/refs/
+# Ordlister uden afklarede rettigheder. De bliver på maskinen. Bygningen springer dem over, når de mangler.
+dictionaries/en/words.txt
+dictionaries/sv/words.txt
+dictionaries/pt/words.txt
+.wrangler/
+
+# Arbejdsnoter fra redesignet. De ligger kun lokalt.
+STATUS.md
+REVIEW.md
+docs/redesign/*
+!docs/redesign/tile-values.json
+!docs/redesign/formater.json
+!docs/redesign/maalinger.json
+!docs/redesign/research/
+docs/redesign/research/*
+!docs/redesign/research/farver.md

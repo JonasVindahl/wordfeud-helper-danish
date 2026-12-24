@@ -1,0 +1,20 @@
+// Farverne i app.css: kontrast efter WCAG 2.2 (1.4.3 og 1.4.11), næsten farveløse store flader i mørk, og ingen afstande uden for skalaen.
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+const css = readFileSync(new URL('../../src/app/app.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const read = (block) => Object.fromEntries([...block.matchAll(/--([a-z0-9-]+):(#[0-9a-f]{3,6})\b/g)].map((m) => [m[1], m[2].length === 4 ? '#' + [...m[2].slice(1)].map((x) => x + x).join('') : m[2]]));
+const lys = read(css.match(/:root\{[\s\S]*?\}/)[0]), moerk = { ...lys, ...read(css.match(/prefers-color-scheme:dark\)\{:root\{([\s\S]*?)\}\}/)[1]) };
+const lin = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)), lum = (h) => { const [r, g, b] = lin(h); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const K = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const okC = (h) => { const [r, g, b] = lin(h), l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b); return Math.hypot(1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s); };
+const TEKST = [['ink', 'bund'], ['ink2', 'bund'], ['ink', 'zone'], ['zink2', 'zone'], ['zink2', 'felt'], ['zink2', 'blid'], ['zink2', 'tegn'], ['eks', 'felt'], ['ink2', 'flade'], ['ink2', 'svaev'], ['ink', 'mel'], ['ink', 'tryk'], ['paa', 'staerk'], ['joker-ink', 'joker'], ['ink', 'svaev']];
+const FORM = [['ring', 'zone'], ['ring', 'felt'], ['staerk', 'zone'], ['staerk', 'bund'], ['ink3', 'bund']];
+// Flader, der skal kunne skelnes. Ingen kravværdi i WCAG, så grænsen er vores egen: kritikerne overså alt under 1,15.
+const FLADE = [['felt', 'zone'], ['tegn', 'felt'], ['zone', 'bund'], ['mel', 'zone'], ['mel', 'svaev'], ['blid', 'zone']];
+for (const [navn, f] of [['lys', lys], ['mørk', moerk]]) test(`farver, ${navn}`, (t) => {
+  for (const [par, min] of [[TEKST, 4.5], [FORM, 3], [FLADE, 1.12]]) for (const [a, b] of par) { const k = K(f[a], f[b]); t.diagnostic(`${a} på ${b}: ${k.toFixed(2)}`); assert.ok(k >= min, `${navn}: --${a} ${f[a]} på --${b} ${f[b]} er ${k.toFixed(2)}, kravet er ${min}`); } });
+test('mørk: ingen stor flade er mættet', () => { for (const n of ['bund', 'zone', 'felt', 'blid', 'flade', 'svaev']) assert.ok(okC(moerk[n]) < 0.03, `--${n} ${moerk[n]} har C ${okC(moerk[n]).toFixed(3)}`); });
+test('skriftstørrelser er på skalaen', () => { const ok = new Set([13, 17, 21, 23, 27, 34]), fejl = [...css.matchAll(/(?:font-size:|font:[^;}]*?|--skriv:)(\d+)px/g)].filter((m) => !ok.has(+m[1])).map((m) => m[0]); assert.deepEqual(fejl, []); });
+// I calc og max må der stå skalaens tal og summer af dem: 55 = 13 + 42 (overskriftens linje) og 63 = 21 + 42
+test('tal i calc og max er på skalaen eller forklarede', () => { const ok = new Set([0, 3, 5, 8, 13, 21, 34, 55, 63, 89]), fejl = []; for (const m of css.matchAll(/(?:calc|max|min|minmax)\([^;{}]*\)/g)) { if (/minmax/.test(m[0])) continue; for (const x of m[0].matchAll(/(?<![\w.])(\d+)px/g)) if (!ok.has(+x[1])) fejl.push(m[0]); } assert.deepEqual(fejl, []); });
+test('ingen rammer: kun brugere med tvungne farver får streger', () => { const fejl = [...css.replace(/@media\(forced-colors:active\)\{(?:[^{}]*\{[^{}]*\})*\}/g, '').matchAll(/(?:^|[;{])(border(?:-(?:top|right|bottom|left))?):([^;}]+)/g)].filter((m) => !/^(0|none)/.test(m[2])).map((m) => m[0]); assert.deepEqual(fejl, []); });
+test('afstande er på skalaen', () => { const ok = new Set([0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]), fejl = []; for (const m of css.matchAll(/(?:^|[;{])(gap|row-gap|column-gap|margin(?:-[a-z]+)?|padding(?:-[a-z]+)?|--luft|--kant|--mellem):([^;}]+)/g)) for (const x of m[2].replace(/calc\([^;]*\)|max\([^;]*\)/g, '').matchAll(/(\d+)px/g)) if (!ok.has(+x[1])) fejl.push(m[0]); assert.deepEqual(fejl, []); });
