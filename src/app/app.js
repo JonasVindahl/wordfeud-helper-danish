@@ -14,33 +14,32 @@ const num = (n) => n.toLocaleString(CONF.lang);
 
 const BLANK = { rack: '', board: '', from: 0, to: 0, sort: 'score' };                         // from og to er 0, når alle længder er med
 const S = { ...BLANK };
-let undo = null, status = { phase: 'loading', p: 0 }, shown = { total: 0, items: 0 }, rememberTimer, labelTimer, copyTimer;
+let undo = null, status = { phase: 'loading', p: 0 }, shown = { total: 0, items: 0 }, labelTimer, copyTimer;
 const rackIn = $('rack'), boardIn = $('board'), rows = $('rows'), body = document.body, page = document.documentElement.classList;
 
 // ---- søgning ----
+// Der søges først, når der står noget i begge felter
+const both = () => !!(S.rack && S.board);
 // Står der kun bogstaver på bordet, må de stå hvor som helst i ordet. Ellers kunne der aldrig komme et svar.
-const pattern = () => (S.board && !/[.*]/.test(S.board) ? '*' + S.board + '*' : S.board);
+const pattern = () => (!/[.*]/.test(S.board) ? '*' + S.board + '*' : S.board);
 const lens = () => (S.from ? Array.from({ length: S.to - S.from + 1 }, (_, i) => S.from + i) : null);
 const client = createClient(CONF.worker, {
   progress: ({ p }) => { status.p = p; paintEmpty(); },
-  ready(m) { status = { phase: 'ready', ...m }; paintOffline(); if (S.rack) search(); else paintEmpty(); if (m.saved) checkShell(); },
+  ready(m) { status = { phase: 'ready', ...m }; paintOffline(); search(); if (m.saved) checkShell(); },
   failed(m) { status = { phase: 'failed', ...m }; paintOffline(); paintEmpty(); },
   result: paintResult,
   more(m) { appendRows(m.items); },
   missing(m) { gone = gone.filter((x) => !m.words.includes(x.w)); mem.saveReported(CONF.lang, gone); paintGone(); },
 });
-function search() { if (status.phase === 'ready' && S.rack) client.search({ rack: S.rack, pattern: pattern(), lens: lens(), sort: S.sort }, FIRST); else { client.drop(); paintEmpty(); } }
+function search() { if (status.phase === 'ready' && both()) client.search({ rack: S.rack, pattern: pattern(), lens: lens(), sort: S.sort }, FIRST); else { client.drop(); paintEmpty(); } }
 
 function change(part) {
   Object.assign(S, part);
   if (S.rack || S.board) undo = null;
   paintInputs(); search();
   mem.saveLast(S.rack ? { ...S } : null);
-  clearTimeout(rememberTimer);
-  if (S.rack.length > 1) rememberTimer = setTimeout(keep, 2500);
   if (scrollY > $('ordene').offsetTop && matchMedia('(min-width:900px)').matches) scrollTo(0, 0);
 }
-function keep() { if (S.rack.length > 1 && shown.total) mem.remember(S.rack, S.board); }
 
 // ---- felterne ----
 // Bogstaverne bliver kun mindre, når de ellers ville blive klippet. Aldrig under 16 px, for så zoomer Safari ind.
@@ -115,7 +114,7 @@ for (const [input, key] of [[rackIn, 'rack'], [boardIn, 'board']]) $(key + '-ryd
 
 $('clear').addEventListener('click', () => {
   if (!used()) { if (undo) { const u = undo; undo = null; change(u); } return; }
-  keep(); const before = { ...S }; change({ ...BLANK }); undo = before; paintInputs();
+  const before = { ...S }; change({ ...BLANK }); undo = before; paintInputs();
 });
 
 // Find ord: listen er der allerede. Knappen lukker tastaturet eller fører ned til ordene.
@@ -123,9 +122,9 @@ let typing = false;
 $('find').addEventListener('pointerdown', () => { typing = document.activeElement === rackIn || document.activeElement === boardIn; });
 $('felter').addEventListener('submit', (e) => {
   e.preventDefault(); shut();
-  if (!S.rack) return rackIn.focus();
+  if (!both()) return (S.rack ? boardIn : rackIn).focus();
   const touch = matchMedia('(pointer:coarse)').matches, wasTyping = typing || document.activeElement === rackIn || document.activeElement === boardIn;
-  typing = false; keep();
+  typing = false;
   if (touch) hideKeyboard();
   if (!shown.total) return;
   const top = $('head').getBoundingClientRect().top;
@@ -194,7 +193,7 @@ rows.addEventListener('click', async (e) => {
   for (const x of rows.querySelectorAll('.taget')) x.classList.remove('taget');
   const k = b.querySelector('.kvit') || b.appendChild(el('span', 'kvit'));
   k.replaceChildren(...(ok ? [icon('ok')] : []), ok ? T.copied : T.copyFailed); k.getBoundingClientRect(); b.classList.add('taget'); $('sig').textContent = k.textContent;
-  clearTimeout(copyTimer); copyTimer = setTimeout(() => b.classList.remove('taget'), 1400); keep();
+  clearTimeout(copyTimer); copyTimer = setTimeout(() => b.classList.remove('taget'), 1400);
   if (matchMedia('(pointer:coarse)').matches) hideKeyboard();                                // ordet er valgt, så tastaturet må gerne gå væk
   bar(b.dataset.w, false, b.parentNode);
 });
@@ -269,19 +268,19 @@ addEventListener('online', sendGone);
 // ---- når der ikke er en liste ----
 const button = (cls, text, fn) => { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; };
 const tryIt = (rack, board) => { shut(); change({ ...BLANK, rack: cleanRack(rack).slice(0, MAX_RACK), board: cleanBoard(board || '').slice(0, MAX_BOARD) }); };
+// Knappen forsvinder, når den er brugt. Med tastatur og mus skal man ikke miste sin plads på siden.
+const wayOut = (text, part, focus) => button('blid', text, () => { change(part); if (matchMedia('(pointer:coarse)').matches) hideKeyboard(); else (focus || boardIn).focus({ preventScroll: true }); });
 function line(first, second, fn) { const li = el('li'), b = button('', '', fn); b.append(el('b', '', first), el('span', '', second), icon('frem')); li.append(b); return li; }
 // Eksemplerne ligger allerede i siden, og pladsen er sat af i app.css, så hjælpen nedenunder ikke hopper, mens der hentes.
-let slow = false; setTimeout(() => { slow = true; if (S.rack && status.phase === 'loading') paintEmpty(); }, 300);
+let slow = false; setTimeout(() => { slow = true; if (both() && status.phase === 'loading') paintEmpty(); }, 300);
 function paintEmpty() {
-  const box = $('empty'), waiting = !!S.rack && status.phase === 'loading'; let out;
+  const box = $('empty'), waiting = both() && status.phase === 'loading'; let out;
   page.toggle('venter', waiting); page.remove('kendt');
-  if (S.rack && status.phase === 'ready') {
+  if (both() && status.phase === 'ready') {
     if (shown.total) return;
-    const len = S.from === S.to ? S.from : say(T.to, { a: S.from, b: S.to });
-    out = [el('h2', '', S.board ? say(T.noneBoard, { m: S.board }) : S.from ? say(T.noneLength, { n: len }) : T.none)];
-    if (S.board) out.push(button('blid', say(T.dropBoard, { m: S.board }), () => change({ board: '' })));
-    if (S.from) out.push(button('blid', T.dropLength, () => change({ from: 0, to: 0 })));
-    if (!S.board && !S.from) out.push(el('p', '', T.noneHint));
+    out = [el('h2', '', T.none)];
+    if (S.board !== '*') out.push(wayOut(say(T.dropBoard, { m: S.board }), { board: '*' }));
+    if (S.from) out.push(wayOut(T.dropLength, { from: 0, to: 0 }, $('length')));
     $('sig').textContent = out[0].textContent;
   } else {
     dock(); rows.replaceChildren(); $('more').hidden = true; $('head').hidden = true; body.classList.remove('harord', 'viserproev'); shown = { total: 0, items: 0 }; paintCounts(null);
@@ -293,12 +292,13 @@ function paintEmpty() {
       const gone = status.why === 'withheld';
       out = [el('h2', '', gone ? T.withheld : T.failed), el('p', '', gone ? T.withheldHint : T.failedHint)];
       if (!gone) out.push(button('blid', T.retry, () => { status = { phase: 'loading', p: 0 }; paintEmpty(); client.init(CONF.lang, CONF.ordbog); }));
+    } else if (S.rack || S.board) {                                                               // det ene felt mangler
+      out = [el('h2', '', S.rack ? T.askBoard : T.askRack)];
+      if (S.rack) out.push(wayOut(T.boardEmpty, { board: '*' }));
+      $('sig').textContent = out[0].textContent;
     } else {
-      const l = mem.recent(), top = el('div', 'top'), ul = el('ul', 'linjer');
-      top.append(el('h2', '', l.length ? T.recent : T.try));
-      if (l.length) { top.append(button('stille', T.forget, () => { mem.forget(); paintEmpty(); })); ul.append(...l.map((s) => line(cleanRack(s.letters), s.boardPattern, () => tryIt(s.letters, s.boardPattern)))); }
-      else ul.append(...CONF.examples.map(([text, rack, p]) => line(p || rack, text, () => tryIt(rack, p)))); body.classList.toggle('viserproev', !l.length);
-      out = [top, ul];
+      const ul = el('ul', 'linjer'); ul.append(...CONF.examples.map(([text, rack, p]) => line(p, text, () => tryIt(rack, p))));
+      out = [el('h2', '', T.try), ul]; body.classList.add('viserproev');
     }
   }
   box.replaceChildren(...out); box.hidden = false;
@@ -359,4 +359,4 @@ if (matchMedia('(pointer:fine)').matches && !matchMedia('(any-pointer:coarse)').
 register();
 addEventListener('load', () => setTimeout(() => { client.update(); fetchRemoved(); }, 1500));
 addEventListener('online', () => { if (status.phase === 'failed') client.init(CONF.lang, CONF.ordbog); else client.update(); if (shell === false) register(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keep(); else { sendGone(); if (!barWord) fetchRemoved(); } });   // tilbage fra spillet. Er et ord valgt, må listen ikke flytte sig
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { sendGone(); if (!barWord) fetchRemoved(); } });   // tilbage fra spillet. Er et ord valgt, må listen ikke flytte sig

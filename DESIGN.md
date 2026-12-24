@@ -43,14 +43,14 @@ Figtree (OFL), hentet lokalt. Tal har samme bredde, så kolonnerne flugter. Punk
 - Stående: én spalte, større knapper, ord i 23.
 - Liggende: valg til venstre, svar til højre, delt i det gyldne snit. Længde og Sortér står fremme, så man ikke skal åbne noget.
 - Delt skærm: følger bredden, ikke navnet på apparatet.
-- Joker, Felt og Resten lukker ikke tastaturet.
+- Knapperne `?`, `.` og `*` lukker ikke tastaturet. `.` og `*` har ingen tekst, kun et navn til skærmlæsere.
 - To hurtige tryk zoomer ikke. To fingre zoomer stadig.
 
 ## Bevægelse
 Kun ved skift af tilstand, 100 til 160 ms. Slået fra, hvis telefonen beder om mindre bevægelse. Intet må flytte sig, fordi noget andet dukker op.
 
 ## Tekst
-Korte ord, ingen udråbstegn, ingen lange tankestreger. Samme ord for samme ting: joker, felt, resten. En fejl siger, hvad der skete, og hvad man kan gøre.
+Så lidt tekst som muligt, i hele, enkle sætninger. Kan noget vises med et eksempel, skal det ikke forklares. Ingen udråbstegn og ingen lange tankestreger. Tegnene hedder det samme overalt: joker, ét bogstav, et vilkårligt antal bogstaver. Rettet efter Wikipedias liste over tegn på AI-tekst (Wikipedia:Signs of AI writing): ingen lister med ikon, fed overskrift og forklaring, ingen remser på tre, intet, der bliver sagt to gange.
 
 ## Før du ændrer noget
 1. `node --test tests/unit/`

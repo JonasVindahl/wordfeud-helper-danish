@@ -9,7 +9,7 @@ Første besøg på dansk er omkring 408 kB i alt, hvoraf ordbogen er 322 kB. Den
 2. Ordbogen, `/ordbog/da.<kontrolsum>.wfd`. Workeren kontrollerer summen, før den gemmer og bruger den. Det gælder på https og `localhost`. Over almindelig http, som kun bruges til at se siden på en anden maskine derhjemme, har browseren ingen kontrolsum. Der ses kun på format, udgave og antal.
 3. Service workeren gemmer siderne på det sprog, man har åbnet. Et andet sprog gemmes, første gang man åbner det.
 
-"Virker uden net" vises først, når ordbogen er gemt og kontrolleret, og alle filer til sproget faktisk ligger der. Kan en fil ikke hentes, står der "Kræver net", og der prøves igen, når nettet er tilbage.
+"Virker uden internet" vises først, når ordbogen er gemt og kontrolleret, og alle filer til sproget faktisk ligger der. Kan en fil ikke hentes, står der "Kræver internet", og der prøves igen, når nettet er tilbage.
 
 ## Dele
 | Fil | Opgave |
@@ -18,7 +18,7 @@ Første besøg på dansk er omkring 408 kB i alt, hvoraf ordbogen er 322 kB. Den
 | `src/app/search.worker.js` | Henter, kontrollerer, gemmer og søger i ordbogen, uden for den tråd der tegner siden |
 | `src/app/client.js` | Én søgning ad gangen. Et svar på en gammel søgning når aldrig skærmen |
 | `src/engine/` | Ordbogsformat, mønstre, point og søgning. Kender ikke til browseren |
-| `src/app/memory.js` | Seneste søgninger, ord man har fjernet, og valg. Kun på enheden |
+| `src/app/memory.js` | Den sidste søgning i 30 minutter og ord, man har fjernet. Kun på enheden |
 | `src/app/foer.js` | Kører, før siden tegnes: er der en gemt søgning, skal eksemplerne ikke nå at blinke |
 
 ## Opdatering

@@ -1,27 +1,29 @@
 # Wordfeud Hjælper
 
-Type your letters and see the best Wordfeud words, ranked by points. Danish first, also in English, Swedish, Dutch and Portuguese.
+Type your letters and what is on the board, and see the Wordfeud words you can play, ranked by points. Danish first, also in English, Swedish, Dutch and Portuguese.
 
 ## What it does
 
-- Results appear as you type. No server is involved in the search.
+- Results appear as you type, once both fields have something in them. No server is involved in the search.
 - `?` is a joker. The letter it stands for is marked in every word, and it scores 0.
-- **På bordet** is for letters already on the board. `.` is exactly one square, `*` is any number of squares.
+- **På bordet** is for letters already on the board. `.` is one letter, `*` is any number of letters. Type `*` alone if the board is empty.
 - Filter by length, sort by points, length or alphabet.
 - 40 points are added when all seven of your own tiles are used. Bonus squares are not counted.
 - A word that the game rejects can be reported with one tap, and it is removed from your lists.
-- Works offline once the page says "Virker uden net".
+- Works offline once the page says "Virker uden internet".
 
 | Board | Finds |
 |---|---|
 | `M*` | words starting with M |
 | `*D` | words ending with D |
 | `..A*` | A in third place |
-| `M..GE*` | M, two squares, then GE |
+| `M..GE*` | M, two letters, then GE |
+| `GE` | words containing GE |
+| `*` | every word you can make |
 
 ## Privacy
 
-Letters, patterns, results and history stay on the device. The page makes no requests to other domains.
+Letters, patterns and results stay on the device. The last search is kept there for 30 minutes, and there is no list of earlier searches. The page makes no requests to other domains.
 A reported word, its language and a random undo code are sent to the site's own receiver, and the word disappears for everyone, see [docs/MELDINGER.md](docs/MELDINGER.md). Nothing else is.
 
 ## Build and run

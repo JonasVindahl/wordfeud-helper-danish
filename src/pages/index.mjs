@@ -1,5 +1,5 @@
 // Samler alle sider for alle sprog. Returnerer { adresse: html }.
-import { head, appPage, esc, ORIGIN } from './template.mjs';
+import { head, appPage, esc, fill, plain as bare, ORIGIN } from './template.mjs';
 import { icon, sprite } from './ikoner.mjs';
 import da from './da.mjs';
 import en from './en.mjs';
@@ -29,8 +29,8 @@ export function pages({ a, ordbog }) {
     const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: s.h1, url, inLanguage: s.lang, applicationCategory: 'GameApplication', operatingSystem: 'Any', description: s.desc, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'DKK' }, author: { '@type': 'Person', name: 'Jonas Vindahl Bang', url: 'https://jonasvindahl.dev/' } };
     const crumb = (name, r) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: s.h1, item: url }, { '@type': 'ListItem', position: 2, name, item: url + r }] });
     const count = meta ? num(meta.spilbare, s.lang) : '';
-    out[s.base] = head({ s, route: '', title: s.title, desc: s.desc, all: ALL, a, early: true, ld: [app, faq(s.qa.map(([q, t]) => [q, t.replace(' {meldt}', '').replace('{count}', count)]), s.lang)] }) + appPage({ s, all: ALL, a, meta });
-    for (const r of ['joker', 'download']) out[`${s.base}${r}/`] = head({ s, route: r + '/', title: s[r].title, desc: s[r].desc, all: ALL, a, ld: [crumb(s[r].h1, r + '/'), faq(s[r].body.filter((b) => b[0] === 'q').map(([, q, t]) => [q, t.replace('{size}', size[s.lang] || '')]), s.lang)] }) + docPage(s, a, s[r], ALL, r + '/', ordbog, size);
+    out[s.base] = head({ s, route: '', title: s.title, desc: s.desc, all: ALL, a, early: true, ld: [app, faq(s.qa.map(([q, t]) => [q, bare(fill(s, t, a.meld)).replace('{count}', count)]), s.lang)] }) + appPage({ s, all: ALL, a, meta });
+    for (const r of ['joker', 'download']) out[`${s.base}${r}/`] = head({ s, route: r + '/', title: s[r].title, desc: s[r].desc, all: ALL, a, ld: [crumb(s[r].h1, r + '/'), ...(s[r].body.some((b) => b[0] === 'q') ? [faq(s[r].body.filter((b) => b[0] === 'q').map(([, q, t]) => [q, t.replace('{size}', size[s.lang] || '')]), s.lang)] : [])] }) + docPage(s, a, s[r], ALL, r + '/', ordbog, size);
     out[`${s.base}manifest.webmanifest`] = JSON.stringify({ id: s.base, name: s.h1, short_name: 'Wordfeud', lang: s.lang, start_url: s.base, scope: '/', display: 'standalone', background_color: a.light, theme_color: a.light, icons: [{ src: '/ikon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/ikon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/ikon-maske-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 1);
   }
   const s = ALL[0];

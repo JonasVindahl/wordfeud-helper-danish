@@ -62,6 +62,7 @@ header>a{margin-right:-8px}
 #one b,.m-one{font-size:27px;height:34px;line-height:29px}#rest b,.m-rest{font-size:27px;height:16px;line-height:27px}
 /* Gul findes kun som en brik: her, i hjælpen og i ordene */
 #joker{padding-left:13px}#joker b,.m-joker{display:grid;place-items:center;width:27px;height:34px;border-radius:8px;background:var(--joker);color:var(--joker-ink)}
+#one,#rest{width:var(--k);padding:0}
 .trang .tegn{min-width:var(--k)}.trang .tegn span{display:none}
 .kryds{display:grid;place-items:center;width:42px;height:var(--k);border-radius:var(--r);color:var(--ink2)}.kryds .i{width:17px;height:17px}
 
@@ -133,24 +134,23 @@ header>a{margin-right:-8px}
 
 /* Når der ikke er en liste */
 /* Pladsen passer til de seks eksempler, som er det længste, der kan stå her. Så flytter hjælpen sig ikke, når noget skiftes ud. */
-#empty{padding-top:13px;min-height:calc(55px + 6*var(--rk))}.venter #empty{min-height:100vh;min-height:100svh}.kendt #empty>*{visibility:hidden}#empty h2{font-size:21px}#empty>h2{padding-top:8px}#empty h2+p{margin-top:5px}#empty p{color:var(--ink2)}
-#empty .stille{height:42px}#empty .top{display:flex;justify-content:space-between;align-items:center;min-height:42px}
-.blid{padding:0 21px;margin:13px 8px 0 0}
+#empty{padding-top:13px;min-height:calc(55px + 6*var(--rk))}.venter #empty{min-height:100vh;min-height:100svh}.kendt #empty>*{visibility:hidden}#empty h2{display:flex;align-items:center;min-height:42px;font-size:21px}#empty p{color:var(--ink2)}
+.blid{padding:0 21px;margin:8px 8px 0 0}
 .stille{height:47px;color:var(--ink2);font-weight:600;margin-right:-8px;padding:0 8px}
 .load{height:8px;border-radius:5px;background:var(--flade);margin-top:21px;overflow:hidden}.load:before{content:"";display:block;height:100%;border-radius:5px;background:var(--staerk);transform-origin:0;transform:scaleX(var(--p,0));transition:transform .2s}
 .linjer a,.linjer button,#genveje a{display:flex;align-items:center;gap:13px;width:100%;min-height:var(--rk);text-align:left;text-decoration:none}
 .linjer b{font-weight:700;letter-spacing:.06em;min-width:89px;white-space:pre}.linjer .i-frem{margin-left:auto;color:var(--ink3)}
 .linjer button>span,.linjer .d{color:var(--ink2)}
-#empty .linjer b{min-width:110px}.viserproev #guide h3,.viserproev #guide .linjer{display:none}
+#empty .linjer b{min-width:110px}:root:not(.kendt) .viserproev :is(#guide h3,#guide .linjer){display:none}
 #genveje{display:none;font-weight:600}#genveje .i:first-child,#faq .linjer .i:first-child{color:var(--ink2)}
 
 /* Hjælp */
 #hjaelp{margin-top:55px;display:grid;gap:55px}
 #hjaelp h2{font-size:21px;margin-bottom:13px}#hjaelp h3{font-size:17px;margin:21px 0 5px}
 #guide,#faq{outline:0;min-width:0}
-.tegnliste li{display:grid;grid-template-columns:47px 1fr;gap:13px;padding:8px 0;align-items:start}
-.maerke{display:grid;place-items:center;width:47px;height:47px;border-radius:24px;background:var(--flade);font-size:21px;font-weight:700;line-height:1}
-.tegnliste p{color:var(--ink2);line-height:23px;text-wrap:pretty}.tegnliste b{display:block;color:var(--ink);font-weight:700}
+/* Tegnene står i samme kolonne og ligner knapperne i felterne */
+#guide p{color:var(--ink2);line-height:25px;text-wrap:pretty}.tast{color:var(--ink);font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.tegnliste{margin:8px 0}.tegnliste li{display:grid;grid-template-columns:27px 1fr;gap:13px;align-items:center;min-height:42px}.tegnliste b{justify-self:center}.tegnliste .m-joker{font-size:21px;line-height:1}
 summary{display:flex;align-items:center;justify-content:space-between;gap:13px;min-height:var(--rk);padding:8px 0;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 summary .i{color:var(--ink3);transition:transform .16s}[open]>summary .i{transform:rotate(180deg)}
 details p{color:var(--ink2);padding:0 34px 13px 0;line-height:25px;text-wrap:pretty}
@@ -227,7 +227,7 @@ footer a{display:inline-block;padding:8px 0;margin:-5px 0}
 .doc .zone,.doc main,.doc footer{padding-inline:max(var(--kant),(100vw - var(--bred))/2)}
 .doc .zone{background:var(--zone)}.doc main .zone{margin-inline:calc(-1*max(var(--kant),(100vw - var(--bred))/2));padding-bottom:34px;display:flow-root}.doc header{height:55px}.doc .zone header a{padding:0;margin:0;gap:8px;color:var(--zink2)}.doc header .i{transform:scaleX(-1)}
 .doc h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin-top:8px;white-space:normal}.doc .intro{margin-top:13px;color:var(--zink2);font-size:21px;line-height:1.4;text-wrap:pretty}
-.doc main{padding-top:0}.doc h2{font-size:21px;margin-top:34px}.doc h3{font-size:17px;margin-top:21px}.doc main p,.doc ol{margin-top:5px;color:var(--ink2);line-height:27px;text-wrap:pretty}
+.doc main{padding-top:0}.doc main .zone+p{margin-top:21px}.doc h2{font-size:21px;margin-top:34px}.doc h3{font-size:17px;margin-top:21px}.doc main p,.doc ol{margin-top:5px;color:var(--ink2);line-height:27px;text-wrap:pretty}
 .doc ol{padding-left:21px}.doc li+li{margin-top:5px}.doc .linjer{margin-top:8px}.doc .linjer b{min-width:144px;color:var(--ink)}.doc .staerk{display:inline-flex;align-items:center;padding:0 34px;margin-top:21px;text-decoration:none;color:var(--paa)}
 .langs{display:flex;flex-wrap:wrap;gap:0 21px}.langs a{height:47px;line-height:47px}.langs [aria-current]{font-weight:700;text-decoration:none;color:var(--ink)}
 .doc footer{padding-bottom:55px}
