@@ -1,0 +1,58 @@
+# Design
+
+Værdierne bor i `src/app/app.css`. Denne fil siger, hvorfor de er sådan, og hvad der ikke må ændres ved et uheld.
+
+## Idé
+Man skriver sine bogstaver og ser straks de bedste ord. Øverst styrer man, nedenunder er svarene. Alt på siden er enten det ene eller det andet.
+
+Opbygningen: to felter med tekst over, Længde og Sortér, Find ord, Ryd alt og en rolig tabel med Ord, Point, Pr. bogstav og Længde.
+
+Det særlige er jokeren. Det bogstav, jokeren står for, ligger på en gul brik midt i ordet, så man ser, hvor den skal ligge. Gul findes ikke andre steder.
+
+## Farver
+Se `docs/redesign/research/farver.md` for kilder og målinger.
+
+- `zone` er der, hvor man styrer. `bund` er der, hvor svarene står.
+- `staerk` er den vigtigste knap og de to ender af et længdevalg.
+- `mel` er det, der er valgt.
+- `joker` er et bogstav, jokeren står for. Kun som brik.
+- Store mørke flader holder sig under 0,03 i farvestyrke. Ellers tager den blå over på en telefon.
+- Ingen pink, mint eller grøn. Ingen gradienter. Ingen kanter om ting.
+
+## Mål
+Afstande er kun **3 5 8 13 21 34 55 89**. Skriften er Figtree. Indtil den er hentet, bruges Arial skaleret til samme bredde, så intet flytter sig. Størrelser er kun **13 17 21 27 34**, og ord på iPad er 23. `tests/unit/farver.test.mjs` fejler, hvis der kommer et tal udenfor, også i `calc`, eller en streg om noget.
+
+Det gyldne snit (1,618 til 1) styrer tre ting: Find ord mod Ryd alt, de to spalter på liggende iPad, og bredden af ordene mod tallene.
+
+| Navn | Telefon | iPad | Bruges til |
+|---|---|---|---|
+| `--k` | 47 | 55 | højden på alle knapper |
+| `--luft` | 8 | 13 | mellem knap og feltets kant |
+| `--kant` | 21, 13 under 360 px | 34 | sidens yderkant |
+| `--mellem` | 8 | 13 | mellem ting, der hører sammen |
+| `--rk` | 47 | 55 | rækkens højde |
+
+En rundings ydre mål er det indre plus luften imellem. Derfor er feltet rundere end knappen i det.
+
+To lodrette linjer går gennem hele siden. Titel, felter, knapper, tabel og hjælp begynder på den venstre og slutter på den højre.
+
+## Skrift
+Figtree (OFL), hentet lokalt. Tal har samme bredde, så kolonnerne flugter. Punktum og stjerne er flyttet lodret, fordi de sidder skævt i skriften.
+
+## iPad
+- Stående: én spalte, større knapper, ord i 23.
+- Liggende: valg til venstre, svar til højre, delt i det gyldne snit. Længde og Sortér står fremme, så man ikke skal åbne noget.
+- Delt skærm: følger bredden, ikke navnet på apparatet.
+- Joker, Felt og Resten lukker ikke tastaturet.
+- To hurtige tryk zoomer ikke. To fingre zoomer stadig.
+
+## Bevægelse
+Kun ved skift af tilstand, 100 til 160 ms. Slået fra, hvis telefonen beder om mindre bevægelse. Intet må flytte sig, fordi noget andet dukker op.
+
+## Tekst
+Korte ord, ingen udråbstegn, ingen lange tankestreger. Samme ord for samme ting: joker, felt, resten. En fejl siger, hvad der skete, og hvad man kan gøre.
+
+## Før du ændrer noget
+1. `node --test tests/unit/`
+2. `node tests/e2e/funktioner.mjs`
+3. Se siden på 320, 390, 820 og 1180 px i lys og mørk. Kig på billedet, ikke på koden.

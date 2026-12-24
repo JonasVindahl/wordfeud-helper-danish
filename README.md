@@ -1,143 +1,59 @@
-# Wordfeud Hjælper Dansk
+# Wordfeud Hjælper
 
-A free, fast and offline-capable Wordfeud helper for Danish players.
+Type your letters and see the best Wordfeud words, ranked by points. Danish first, also in Dutch.
 
-Live at [wordfeud.jonasvindahl.dev](https://wordfeud.jonasvindahl.dev/)
+## What it does
 
-## Features
+- Results appear as you type. No server is involved in the search.
+- `?` is a joker. The letter it stands for is marked in every word, and it scores 0.
+- **På bordet** is for letters already on the board. `.` is exactly one square, `*` is any number of squares.
+- Filter by length, sort by points, length or alphabet.
+- 40 points are added when all seven of your own tiles are used. Bonus squares are not counted.
+- A word that the game rejects can be reported with one tap, and it is removed from your lists.
+- Works offline once the page says "Virker uden net".
 
-**Core Functionality**
-- Over 400,000 Danish words with comprehensive inflections
-- Wildcard support using `?` for joker tiles
-- Pattern matching with `*` and `.` for board positions
-- Automatic point calculation based on Wordfeud scoring system
-- Sort by points, length, or alphabetically
+| Board | Finds |
+|---|---|
+| `M*` | words starting with M |
+| `*D` | words ending with D |
+| `..A*` | A in third place |
+| `M..GE*` | M, two squares, then GE |
 
-**Technical**
-- Progressive Web App (PWA) - installable on mobile and desktop
-- Works completely offline after first load
-- Web Workers for optimized search performance
-- No frameworks - vanilla JavaScript
-- No tracking, no ads, no external dependencies
+## Privacy
 
-## How to Use
+Letters, patterns, results and history stay on the device. The page makes no requests to other domains.
+A reported word and its language are sent to the site's own receiver, see [docs/MELDINGER.md](docs/MELDINGER.md). Nothing else is.
 
-1. Enter your letters - e.g. `TRÆON`
-2. Use wildcards - e.g. `TRÆ?ON` (? = any letter)
-3. Specify pattern - e.g. `M*` (words starting with M)
-4. Sort and filter - by points, length, or alphabetically
+## Build and run
 
-### Pattern Examples
+Node 24 or newer. No packages.
 
-- `M*` - Words starting with M
-- `*D` - Words ending with D
-- `..A*` - Words where 3rd letter is A
-- `M..GE*` - M + 2 letters + GE + optional extra
+    node scripts/build.mjs --lokal     # dist-lokal/, all dictionaries, your own machine only
+    node scripts/build.mjs             # dist/, only dictionaries that are cleared or chosen by the owner
+    node --test tests/unit/
+    MAAL=host:/folder sh scripts/udgiv.sh   # test, build and publish
 
-## Tech Stack
+## Documentation (in Danish)
 
-- Vanilla JavaScript (ES6+) with ES modules
-- Service Worker for offline functionality
-- Web Workers for background search processing
-- CSS Custom Properties for theming
-- LocalStorage for caching and user preferences
-- No build step required
+- [TEST.md](TEST.md): preview and tests
+- [DESIGN.md](DESIGN.md): colours, spacing and type
+- [docs/ORDBOG.md](docs/ORDBOG.md): add or remove words
+- [docs/UDEN-NET.md](docs/UDEN-NET.md): offline use, updates and dictionary format
+- [docs/MELDINGER.md](docs/MELDINGER.md): reported words
 
-## Project Structure
+## The previous version
 
-```
-wordfeud-helper-danish/
-├── index.html              # Main HTML
-├── manifest.json           # PWA manifest
-├── robots.txt              # SEO
-├── sitemap.xml             # SEO
-├── README.md
-├── LICENSE
-├── .gitignore
-├── assets/
-│   ├── images/
-│   │   ├── og-image.svg    # Social media preview
-│   │   └── twitter-image.svg
-│   └── styles/
-│       └── styles.css      # All styling
-├── src/
-│   ├── js/
-│   │   ├── init.js         # Entry point
-│   │   ├── main.js         # App initialization
-│   │   ├── ui-v2.js        # UI logic
-│   │   ├── searchEngine.js # Word search algorithm
-│   │   ├── wordlistLoader.js # Load Danish words
-│   │   ├── utils.js        # Helper functions
-│   │   └── scoring.js      # Point calculation
-│   └── workers/
-│       ├── service-worker.js # Offline support
-│       └── searchWorker.js   # Background search
-├── public/
-│   └── words.json          # 400k+ Danish words (6MB)
-└── docs/
-    ├── SECURITY.md
-    └── CLOUDFLARE-SETUP.md
-```
+The files from before the redesign are still here: the pages in the root, `src/js`, `src/workers`, `assets`, `translations` and `public`. The build does not use them, and `SECURITY-AUDIT.md`, `docs/SECURITY.md` and `docs/CLOUDFLARE-SETUP.md` describe that version.
 
-## Development
+## Licences
 
-### Running Locally
+The code is MIT, see [LICENSE](LICENSE). The word lists are not covered by it. Each has its own source and terms in `dictionaries/<language>/kilde.json`. Only the Danish and Dutch lists are in this repository and in a release. For English, Swedish and Portuguese the pages exist, but search needs a list that may be shared.
 
-```bash
-# Clone repository
-git clone https://github.com/JonasVindahl/wordfeud-helper-danish.git
-cd wordfeud-helper-danish
+The Danish list matches Det Centrale Ordregister (COR) from Dansk Sprognævn. The Dutch list is from [OpenTaal](https://opentaal.org), Revised BSD or CC BY 3.0, see [dictionaries/nl/LICENSE.txt](dictionaries/nl/LICENSE.txt).
+Font: Figtree (OFL). Icons: Phosphor (MIT). Their licences are in [static/licenser.txt](static/licenser.txt).
 
-# Start local server
-python3 -m http.server 8080
-# or
-npx serve
-
-# Open browser
-open http://localhost:8080
-```
-
-No build step required - this is a modern vanilla JavaScript application. Simply open `index.html` in a browser.
-
-## SEO & Performance
-
-- Lighthouse score: 90+
-- Mobile-first responsive design
-- Structured data with JSON-LD (WebApplication + FAQPage schema)
-- Open Graph and Twitter Card meta tags
-- Sitemap and robots.txt for search engines
-- Optimized for Danish search queries
-
-## Security
-
-See [SECURITY.md](docs/SECURITY.md) for details on:
-- Content Security Policy (CSP)
-- CORS headers
-- XSS protection
-- Cloudflare configuration
-
-## Contributing
-
-Contributions are welcome. Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/your-feature`)
-3. Commit your changes (`git commit -m 'Add feature'`)
-4. Push to the branch (`git push origin feature/your-feature`)
-5. Open a Pull Request
-
-## License
-
-MIT License - see [LICENSE](LICENSE) for details.
+This is not an official Wordfeud product.
 
 ## Author
 
-Jonas Vindahl Bang
-- Website: [jonasvindahl.dev](https://jonasvindahl.dev/)
-- GitHub: [@JonasVindahl](https://github.com/JonasVindahl)
-
-## Acknowledgments
-
-- Word list based on Den Danske Ordbog
-- UI inspired by Nordic design principles
-- Developed with assistance from Claude AI
+Jonas Vindahl Bang, [jonasvindahl.dev](https://jonasvindahl.dev/)
