@@ -30,7 +30,7 @@ Når man er på nettet, spørges `/version.json` i baggrunden. Kun en ændret or
 - En kopi til brug helt uden et første besøg findes ikke. Den kan laves som én fil, hvis der bliver brug for den.
 
 ## Hvorfor dette ordbogsformat
-Samme 403.896 ord og samme 120 søgninger. Målt i Node på en server, ikke på en telefon. Kør selv `node --expose-gc tests/bench/formater.mjs`.
+Samme 403.896 ord (listen før udgave 5.1) og samme 120 søgninger. Målt i Node på en server, ikke på en telefon. Kør selv `node --expose-gc tests/bench/formater.mjs`.
 
 | | Hentes | Klar på | Hukommelse | Søgning p50 / p95 | Andre svar |
 |---|---|---|---|---|---|

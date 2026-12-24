@@ -24,13 +24,13 @@ Der er ingen brik til É eller til portugisisk Ã. Derfor skrives ordene med de 
 
 | Sprog | Ord ind | Ord ud | Faldt sammen | Kan ligge på et bræt |
 |---|---|---|---|---|
-| Dansk | 403.899 | 403.896 | 0 | 360.969 |
-| Engelsk | 416.292 | 416.292 | 0 | 404.965 |
-| Svensk | 259.503 | 259.449 | 45 | 229.807 |
+| Dansk | 403.899 | 404.644 | 0 | 361.578 |
+| Engelsk | 172.823 | 172.823 | 0 | 168.551 |
+| Svensk | 711.470 | 711.219 | 251 | 711.205 |
 | Hollandsk | 391.948 | 391.292 | 656 | 341.507 |
-| Portugisisk | 412.673 | 386.589 | 26.084 | 375.132 |
+| Portugisisk | 398.096 | 372.550 | 25.546 | 372.550 |
 
-Dansk mangler PH, KV og KJ, som du har bedt om. Svensk har 9 dubletter i kilden. Reglen er vores egen læsning af brikkerne på wordfeud.com. Wordfeud skriver ikke selv, hvad der sker med accenter.
+Dansk er bragt op på Retskrivningsordbogen 5.1 fra 2025: 818 ord er lagt til og 70 fjernet. PH, KV og KJ er også fjernet, for spillet afviser dem. Reglen om accenter er vores egen læsning af brikkerne på wordfeud.com. Wordfeud skriver ikke selv, hvad der sker med accenter.
 
 Den sidste kolonne er det tal, siden viser: 2 til 15 bogstaver, som alle er brikker eller kan være joker. Resten ligger stadig i filen. Tages de ud, bliver den danske 30 kB mindre, og ingen søgning ændrer sig. Det er ikke gjort, for ord fjernes kun efter et bevidst valg.
 
@@ -41,9 +41,13 @@ En ændret ordbog kommer på nettet med `sh scripts/udgiv.sh`, se [MELDINGER.md]
 
 Hver ordbog får sit eget filnavn ud fra indholdet. Telefonen spørger i baggrunden, om navnet er skiftet, henter kun den ordbog, der er ændret, og kontrollerer den, før den tages i brug. Går noget galt, bruger den den gamle videre.
 
+## Når der kommer en ny udgave af kilden
+- **Dansk:** Hent den nye COR fra [ordregister.dk](https://ordregister.dk/), sammenlign ordformerne med `words.txt`, og skriv forskellen i `added.txt` og `excluded.txt`. Så kan man altid se, hvad der er ændret.
+- **Svensk:** `python3 scripts/kilder/saldom.py saldom.xml dictionaries/sv/words.txt`
+- **Portugisisk:** `python3 scripts/kilder/hunspell.py dictionaries/pt/kilde/pt_PT dictionaries/pt/words.txt`. Kræver pakken `spylls`.
+- **Engelsk og hollandsk:** Kildens egen liste. ENABLE er uændret, og fra OpenTaal er kun ord af rene bogstaver med.
+
 ## Må listen deles?
-`node scripts/build.mjs` uden `--lokal` laver en udgave til nettet. Den tager kun ordlister med, hvor der i `kilde.json` står `"rettigheder": "afklaret"` eller `"ejerens valg"`. Hollandsk er afklaret. Dansk er ejerens valg: listen svarer til COR 1.5.0.0, men der er ingen skriftlig bekræftelse på licensen. Engelsk, svensk og portugisisk er ikke afgjort. Kilden og vilkårene for hver liste står i dens `kilde.json`. OpenTaals licens ligger i `dictionaries/nl/LICENSE.txt` og skal følge med listen.
+`node scripts/build.mjs` uden `--lokal` laver en udgave til nettet. Den tager kun ordlister med, hvor der i `kilde.json` står `"rettigheder": "afklaret"` eller `"ejerens valg"`. Engelsk, svensk, hollandsk og portugisisk er afklaret. Dansk er ejerens valg, for der er ingen skriftlig bekræftelse på licensen til netop den udgave.
 
-Engelsk, svensk og portugisisk `words.txt` er ikke i git, for det er ikke afklaret, om de må deles. Bygningen springer sprog uden `words.txt` over.
-
-Udgaven i `dist-lokal/` har alle fem og må ikke lægges ud.
+Kilderne står også i `static/licenser.txt`, som følger med siden. En test fejler, hvis en mangler. Den portugisiske liste er under GPL 2. Derfor ligger originalen i `dictionaries/pt/kilde/` og licensen i `dictionaries/pt/LICENSE.txt` og på siden som `/gpl-2.0.txt`.

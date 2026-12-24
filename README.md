@@ -1,6 +1,6 @@
 # Wordfeud Hjælper
 
-Type your letters and see the best Wordfeud words, ranked by points. Danish first, also in Dutch.
+Type your letters and see the best Wordfeud words, ranked by points. Danish first, also in English, Swedish, Dutch and Portuguese.
 
 ## What it does
 
@@ -41,18 +41,23 @@ Node 24 or newer. No packages.
 - [docs/UDEN-NET.md](docs/UDEN-NET.md): offline use, updates and dictionary format
 - [docs/MELDINGER.md](docs/MELDINGER.md): reported words
 
-## The previous version
-
-The files from before the redesign are still here: the pages in the root, `src/js`, `src/workers`, `assets`, `translations` and `public`. The build does not use them, and `SECURITY-AUDIT.md`, `docs/SECURITY.md` and `docs/CLOUDFLARE-SETUP.md` describe that version.
-
 ## Licences
 
-The code is MIT, see [LICENSE](LICENSE). The word lists are not covered by it. Each has its own source and terms in `dictionaries/<language>/kilde.json`. Only the Danish and Dutch lists are in this repository and in a release. For English, Swedish and Portuguese the pages exist, but search needs a list that may be shared.
+The code is MIT, see [LICENSE](LICENSE). The word lists are not covered by it. Each has its own source and terms in `dictionaries/<language>/kilde.json`.
 
-The Danish list matches Det Centrale Ordregister (COR) from Dansk Sprognævn. The Dutch list is from [OpenTaal](https://opentaal.org), Revised BSD or CC BY 3.0, see [dictionaries/nl/LICENSE.txt](dictionaries/nl/LICENSE.txt).
+| Language | Source | Terms |
+|---|---|---|
+| Danish | [Det Centrale Ordregister](https://ordregister.dk/) 1.5.1.0, Dansk Sprognævn. Matches Retskrivningsordbogen 5.1, which Wordfeud uses | See `dictionaries/da/kilde.json` |
+| English | ENABLE by Alan Beale and M. Cooper | Public domain |
+| Swedish | [SALDOM](https://spraakbanken.gu.se/resurser/saldom), Språkbanken Text, University of Gothenburg | CC BY 4.0 |
+| Dutch | [OpenTaal](https://opentaal.org) | Revised BSD or CC BY 3.0, see [LICENSE](dictionaries/nl/LICENSE.txt) |
+| Portuguese | [Projecto Natura](https://github.com/LibreOffice/dictionaries/tree/master/pt_PT), Universidade do Minho | GPL 2, see [LICENSE](dictionaries/pt/LICENSE.txt) |
+
 Font: Figtree (OFL). Icons: Phosphor (MIT). Their licences are in [static/licenser.txt](static/licenser.txt).
 
 This is not an official Wordfeud product.
+
+The version from before the redesign is in the history, at commit `d15481e`.
 
 ## Author
 

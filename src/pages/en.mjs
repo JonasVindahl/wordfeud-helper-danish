@@ -37,7 +37,7 @@ export default {
     ['How do blanks work in Wordfeud?', 'A blank tile can be any letter, but it scores 0. If you have two, tap Blank twice.'],
     ['Can I search with patterns?', 'Yes, in the field On the board. A full stop is exactly one square, and a star is the rest of the word. M* means words that start with M. If you only type letters, such as GE, they can be anywhere in the word.'],
     ['Is it free?', 'Yes. There are no ads and no account.'],
-    ['Which English words are included?', '{count} words. The list is broad and has words that Wordfeud does not accept. If the game rejects a word, tap it here and then Report, and it is removed. Words over 15 letters are left out, because the board is only that wide.'],
+    ['Which English words are included?', '{count} words, from ENABLE, a free list made for word games. It is not the same as the list in Wordfeud. If the game rejects a word, tap it here and then Report, and it is removed. Words over 15 letters are left out, because the board is only that wide.'],
     ['How are points counted?', 'Each letter scores the same as its tile in Wordfeud. If you have seven tiles and use them all, the 40 extra points are included. Bonus squares are not.'],
     ['Are my letters sent anywhere?', 'No. The search runs on your own device, and there are no statistics. The site only gets new versions of itself and of the dictionary. {meldt}'],
   ],

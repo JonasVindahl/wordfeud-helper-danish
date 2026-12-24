@@ -37,7 +37,7 @@ export default {
     ['Como funciona o joker no Wordfeud?', 'O joker, também chamado curinga, é uma peça em branco. Pode ser qualquer letra, mas vale 0 pontos. Se tiver dois, toque duas vezes em Joker.'],
     ['Posso procurar com padrões?', 'Sim, no campo No tabuleiro. Um ponto é exatamente uma casa e um asterisco é o resto da palavra. M* são palavras que começam por M. Se escrever só letras, por exemplo GE, podem estar em qualquer parte da palavra.'],
     ['É grátis?', 'Sim. Não há anúncios nem conta.'],
-    ['Que palavras portuguesas estão incluídas?', '{count} palavras. A lista não é igual à do jogo. Se uma palavra for recusada no jogo, toque nela aqui e depois em Assinalar. Fica removida. Palavras com mais de 15 letras não aparecem, porque o tabuleiro não é mais largo do que isso.'],
+    ['Que palavras portuguesas estão incluídas?', '{count} palavras, da lista do Projecto Natura, da Universidade do Minho. Não é igual à do jogo. Se uma palavra for recusada no jogo, toque nela aqui e depois em Assinalar. Fica removida. Palavras com mais de 15 letras não aparecem, porque o tabuleiro não é mais largo do que isso.'],
     ['Como são contados os pontos?', 'Cada letra vale o mesmo que a peça no Wordfeud. Se tiver sete peças e as usar todas, os 40 pontos extra já estão contados. As casas de bónus não.'],
     ['As minhas letras são enviadas para algum lado?', 'Não. A pesquisa é feita no seu aparelho e não há estatísticas. O site só vai buscar versões novas de si próprio e do dicionário. {meldt}'],
   ],

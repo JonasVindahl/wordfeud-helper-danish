@@ -37,7 +37,7 @@ export default {
     ['Hur fungerar joker i Wordfeud?', 'En joker är en blank bricka. Den kan vara vilken bokstav som helst, även Å, Ä och Ö, men den ger 0 poäng. Har du två, tryck två gånger på Joker.'],
     ['Kan man söka med mönster?', 'Ja, i fältet På brädet. En punkt är exakt en ruta och en stjärna är resten av ordet. M* är ord som börjar på M. Skriver du bara bokstäver, till exempel GE, får de stå var som helst i ordet.'],
     ['Är det gratis?', 'Ja. Det finns ingen reklam och inget konto.'],
-    ['Vilka svenska ord är med?', '{count} ord. Listan är inte samma som spelets. Om ett ord inte godkänns i spelet, tryck på det här och sedan på Rapportera. Då tas det bort. Ord på över 15 bokstäver visas inte, för brädet är inte bredare än så.'],
+    ['Vilka svenska ord är med?', '{count} ord, från SALDO hos Språkbanken i Göteborg. Listan är inte samma som spelets. Om ett ord inte godkänns i spelet, tryck på det här och sedan på Rapportera. Då tas det bort. Ord på över 15 bokstäver visas inte, för brädet är inte bredare än så.'],
     ['Hur räknas poängen?', 'Varje bokstav ger lika mycket som brickan i Wordfeud. Har du sju brickor och använder alla är de 40 extra poängen medräknade. Bonusrutor är det inte.'],
     ['Skickas mina bokstäver någonstans?', 'Nej. Sökningen sker på din egen enhet och det finns ingen statistik. Sidan hämtar bara nya versioner av sig själv och av ordlistan. {meldt}'],
   ],

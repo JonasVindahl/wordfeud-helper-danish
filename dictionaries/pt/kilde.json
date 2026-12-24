@@ -1,8 +1,8 @@
 {
- "kilde": "Svarer til LibreOffice pt_PT (Universidade do Minho), ca. 99,9 %.",
+ "kilde": "Stavekontrollen pt_PT fra Projecto Natura, som den ligger i LibreOffice. Foldet ud med scripts/kilder/hunspell.py: ordformer på 2 til 15 bogstaver, uden navne. Originalen ligger i kilde/.",
  "url": "https://github.com/LibreOffice/dictionaries/tree/master/pt_PT",
- "licens": "Modstridende tekster: GPL/LGPL/MPL og GPL/BSD.",
- "rettigheder": "uafklaret",
- "mangler": "Hvilken licens der gælder, og fra hvilken udgave.",
- "kreditering": "Projecto Natura, Universidade do Minho"
+ "licens": "GPL 2, LGPL 2.1 eller MPL 1.1. Her bruges GPL 2, se LICENSE.txt. Det gælder ordlisten og ikke resten af koden.",
+ "rettigheder": "afklaret",
+ "mangler": "",
+ "kreditering": "Projecto Natura, Universidade do Minho, GPL 2"
 }

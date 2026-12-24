@@ -125,6 +125,18 @@ SOFTWARE.
 
 Dansk: Det Centrale Ordregister (COR), Dansk Sprognævn, https://ordregister.dk/
 
+Engelsk: ENABLE af Alan Beale og M. Cooper, public domain, https://github.com/dolph/dictionary
+
+Svensk: SALDOM, Språkbanken Text, Göteborgs universitet, https://spraakbanken.gu.se/resurser/saldom
+Licens: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Listen er ændret: kun ordformer på 2 til 15 bogstaver er med, uden navne, forkortelser og dele af sammensætninger.
+
+Portugisisk: pt_PT fra Projecto Natura, https://github.com/LibreOffice/dictionaries/tree/master/pt_PT
+Copyright (C) 2006-2012 José João de Almeida, Rui Vilela, Alberto Simões, Dep. Informática, Universidade do Minho
+Licens: GPL 2, se /gpl-2.0.txt. Den gælder kun ordlisten. Ingen garanti.
+Listen er ændret 24. december 2026: foldet ud til ordformer på 2 til 15 bogstaver, uden navne.
+Kilden og scriptet ligger på https://github.com/JonasVindahl/wordfeud-helper-danish/tree/main/dictionaries/pt
+
 Hollandsk: Nederlandse woordenlijst, OpenTaal, https://opentaal.org, https://github.com/OpenTaal/opentaal-wordlist
 Listen er ændret: kun ord af rene bogstaver er med, og accenter uden egen brik er skrevet som grundbogstavet.
 © 2020 OpenTaal (Simon Brouwer, Sander van Geloven)

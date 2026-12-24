@@ -105,10 +105,6 @@ dist-lokal/
 
 # Skærmbilleder af andres sider, kun til research. Må ikke lægges i et offentligt lager.
 docs/redesign/research/refs/
-# Ordlister uden afklarede rettigheder. De bliver på maskinen. Bygningen springer dem over, når de mangler.
-dictionaries/en/words.txt
-dictionaries/sv/words.txt
-dictionaries/pt/words.txt
 .wrangler/
 
 # Arbejdsnoter fra redesignet. De ligger kun lokalt.

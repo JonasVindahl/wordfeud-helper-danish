@@ -39,7 +39,7 @@ export default {
     ['Hvordan virker joker i Wordfeud?', 'En joker er en blank brik. Den kan være et hvilket som helst bogstav, også Æ, Ø og Å, men den giver 0 point. Har du to, så tryk to gange på Joker.'],
     ['Kan man søge med mønstre?', 'Ja, under På bordet. Et punktum er præcis ét felt, og en stjerne er resten af ordet. M* er ord, der starter med M. Skriver du kun bogstaver, fx GE, må de stå hvor som helst i ordet.'],
     ['Er det gratis?', 'Ja. Der er ingen reklamer og ingen konto.'],
-    ['Hvilke danske ord er med?', '{count} ord. Listen svarer til Dansk Sprognævns ordregister. Bliver et ord afvist i spillet, så tryk på det her og derefter på Rapportér. Så bliver det fjernet. Ord på over 15 bogstaver vises ikke, for bordet er kun 15 felter bredt.'],
+    ['Hvilke danske ord er med?', '{count} ord. Listen bygger på Retskrivningsordbogen 5.1 fra 2025, som Wordfeud også bruger. Bliver et ord afvist i spillet, så tryk på det her og derefter på Rapportér. Så bliver det fjernet. Ord på over 15 bogstaver vises ikke, for bordet er kun 15 felter bredt.'],
     ['Hvordan regnes point ud?', 'Hvert bogstav giver det samme som brikken i Wordfeud. Har du syv brikker og bruger dem alle, er de 40 ekstra point talt med. Bonusfelter er ikke.'],
     ['Bliver mine bogstaver sendt nogen steder hen?', 'Nej. Der søges på din egen telefon, og der er ingen statistik. Siden henter kun nye udgaver af sig selv og af ordbogen. {meldt}'],
   ],

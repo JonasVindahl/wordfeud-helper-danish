@@ -1,8 +1,8 @@
 {
- "kilde": "Ikke fundet. Ligner et uddrag af en ældre ordbog.",
- "url": "",
- "licens": "Ukendt",
- "rettigheder": "uafklaret",
- "mangler": "Selve kilden.",
- "kreditering": ""
+ "kilde": "SALDOM, bøjningsformer til ordbogen SALDO. Taget ud med scripts/kilder/saldom.py: ordformer på 2 til 15 bogstaver, uden navne, forkortelser og dele af sammensætninger.",
+ "url": "https://spraakbanken.gu.se/resurser/saldom",
+ "licens": "CC BY 4.0",
+ "rettigheder": "afklaret",
+ "mangler": "",
+ "kreditering": "SALDO, Språkbanken Text, Göteborgs universitet, CC BY 4.0"
 }
