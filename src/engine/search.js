@@ -70,8 +70,9 @@ export function createSearcher(dict, lang) {
       if (usePattern && !matchTokens(letters.subarray(a, b), codes, undefined, -1, -2)) continue;
       counts[len]++;                                       // tælles før længdevalget, så rækken med længder viser, hvad der findes
       if (lens && lens.length && !lens.includes(len)) continue;
-      if (own === RACK && len - board.length === RACK) score += ALL_TILES;
-      hits.push({ id, score, jokers: need, len });
+      const bingo = own === RACK && len - board.length === RACK;
+      if (bingo) score += ALL_TILES;
+      hits.push({ id, score, jokers: need, len, bingo });
     }
     return result(hits, sort, codes, usePattern, counts);
   }
@@ -93,7 +94,7 @@ export function createSearcher(dict, lang) {
       const onBoard = new Set(boardAt);
       for (let k = 0; k < w.length; k++) if (!onBoard.has(k)) { if (left[w[k]] > 0) left[w[k]]--; else jokerAt.push(k); }
     }
-    return { word: dict.word(h.id), score: h.score, jokers: h.jokers, boardAt, jokerAt };
+    return { word: dict.word(h.id), score: h.score, jokers: h.jokers, bingo: !!h.bingo, boardAt, jokerAt };
   }
   function rackOnly(codes) {
     const x = Int8Array.from(have);

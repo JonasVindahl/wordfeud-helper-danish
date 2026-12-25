@@ -6,10 +6,10 @@ const lys = read(css.match(/:root\{[\s\S]*?\}/)[0]), moerk = { ...lys, ...read(c
 const lin = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)), lum = (h) => { const [r, g, b] = lin(h); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const K = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const okC = (h) => { const [r, g, b] = lin(h), l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b); return Math.hypot(1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s); };
-const TEKST = [['ink', 'bund'], ['ink2', 'bund'], ['ink', 'zone'], ['zink2', 'zone'], ['zink2', 'felt'], ['zink2', 'blid'], ['zink2', 'tegn'], ['eks', 'felt'], ['ink2', 'flade'], ['ink2', 'svaev'], ['ink', 'mel'], ['ink', 'tryk'], ['paa', 'staerk'], ['joker-ink', 'joker'], ['ink', 'svaev']];
-const FORM = [['ring', 'zone'], ['ring', 'felt'], ['staerk', 'zone'], ['staerk', 'bund'], ['ink3', 'bund']];
+const TEKST = [['ink', 'bund'], ['ink2', 'bund'], ['ink', 'zone'], ['zink2', 'zone'], ['zink2', 'felt'], ['zink2', 'blid'], ['zink2', 'tegn'], ['eks', 'felt'], ['eks', 'blid'], ['ink2', 'flade'], ['ink2', 'svaev'], ['nul', 'svaev'], ['nul', 'zone'], ['ink', 'mel'], ['ink', 'tryk'], ['paa', 'staerk'], ['joker-ink', 'joker'], ['ink', 'svaev']];
+const FORM = [['ring', 'zone'], ['ring', 'felt'], ['staerk', 'zone'], ['staerk', 'bund'], ['staerk', 'svaev'], ['ink3', 'bund']];
 // Flader, der skal kunne skelnes. Ingen kravværdi i WCAG, så grænsen er vores egen: kritikerne overså alt under 1,15.
-const FLADE = [['felt', 'zone'], ['tegn', 'felt'], ['zone', 'bund'], ['mel', 'zone'], ['mel', 'svaev'], ['blid', 'zone']];
+const FLADE = [['felt', 'zone'], ['tegn', 'felt'], ['zone', 'bund'], ['flade', 'bund'], ['mel', 'zone'], ['mel', 'svaev'], ['blid', 'zone'], ['svaev-knap', 'svaev']];
 for (const [navn, f] of [['lys', lys], ['mørk', moerk]]) test(`farver, ${navn}`, (t) => {
   for (const [par, min] of [[TEKST, 4.5], [FORM, 3], [FLADE, 1.12]]) for (const [a, b] of par) { const k = K(f[a], f[b]); t.diagnostic(`${a} på ${b}: ${k.toFixed(2)}`); assert.ok(k >= min, `${navn}: --${a} ${f[a]} på --${b} ${f[b]} er ${k.toFixed(2)}, kravet er ${min}`); } });
 test('mørk: ingen stor flade er mættet', () => { for (const n of ['bund', 'zone', 'felt', 'blid', 'flade', 'svaev']) assert.ok(okC(moerk[n]) < 0.03, `--${n} ${moerk[n]} har C ${okC(moerk[n]).toFixed(3)}`); });

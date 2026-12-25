@@ -6,7 +6,7 @@ import {createSearcher} from '../../src/engine/search.js';
 import {LANGS} from '../../src/engine/languages.js';
 
 // Håndregnede eksempler. Danske værdier: A E N R =1, D L O S T =2, B F G I K U =3, H J M P V Y Æ Ø Å =4, C X =8, Z =9
-const WORDS=['FX','EX','TRÆNER','TRÆNE','NÆREST','MONETÆR','ANANAS','ÅRSDAG','ÆØ','GRØD','BRØD','ØD','D','HUND','MÆNGES','MANGEL','FLASKE','KATTEKILLINGERNES','ZIGZAG','ÅL','LÅ','PIZZA','ET-TAL','SE'];
+const WORDS=['FX','EX','TRÆNER','TRÆNE','NÆREST','MONETÆR','MONETÆRE','ANANAS','ÅRSDAG','ÆØ','GRØD','BRØD','ØD','D','HUND','MÆNGES','MANGEL','FLASKE','KATTEKILLINGERNES','ZIGZAG','ÅL','LÅ','PIZZA','ET-TAL','SE'];
 const S=(w=WORDS,lang='da')=>createSearcher(decodeDictionary(encodeDictionary(w,{lang,alphabet:LANGS[lang].alphabet,version:'t'})),LANGS[lang]);
 const run=(rack,f={},s=S())=>s.search({rack,...f}).slice(0,1000);
 const one=(rack,word,f={})=>run(rack,f).find(r=>r.word===word);
@@ -27,8 +27,17 @@ test('joker giver 0 for det bogstav, jokeren faktisk dækker',()=>{
   assert.equal(one('X?','EX').score,8);
   const t=one('TRÆNOE?','TRÆNER');                                   // joker er det andet R
   assert.equal(t.score,2+1+4+1+1);assert.equal(t.jokers,1);assert.deepEqual(t.jokerAt,[5]);
-  assert.equal(one('TRÆNOE?','MONETÆR').score,2+1+1+2+4+1+40);       // M er joker, 11, og alle syv brikker giver 40
-  const z=one('ZIGAG?','ZIGZAG');assert.equal(z.score,9+3+3+1+3);    // ét rigtigt Z, ét jokerZ
+  const mon = one('TRÆNOE?','MONETÆR');
+  assert.equal(mon.score,2+1+1+2+4+1+40); assert.equal(mon.bingo,true);       // M er joker, 11, og alle syv egne brikker giver +40
+  const z=one('ZIGAG?','ZIGZAG');assert.equal(z.score,9+3+3+1+3);assert.equal(z.bingo,false);    // ét rigtigt Z, ét jokerZ
+});
+test('+40 bonus gives kun når alle syv egne brikker bruges, aldrig med brætbogstaver talt med',()=>{
+  const seks = one('TRÆNOE?','MONETÆR',{pattern:'M*'});                        // M ligger på brættet -> kun 6 egne brikker brugt
+  assert.equal(seks.score,4+2+1+1+2+4+1); assert.equal(seks.bingo,false); assert.deepEqual(seks.boardAt,[0]);
+  const syv = one('TRÆNOE?','MONETÆRE',{pattern:'M*'});                        // M på brættet + alle 7 egne brikker (joker=E) -> +40
+  assert.equal(syv.score,4+2+1+1+2+4+1+0+40); assert.equal(syv.bingo,true); assert.deepEqual(syv.boardAt,[0]); assert.deepEqual(syv.jokerAt,[7]);
+  const kunSeks = one('TRÆNOE','MONETÆR',{pattern:'M*'});                      // kun 6 brikker på hånden -> aldrig +40
+  assert.equal(kunSeks.score,15); assert.equal(kunSeks.bingo,false);
 });
 test('dobbelte bogstaver kræver nok brikker',()=>{
   assert.equal(one('ANAS','ANANAS'),undefined);

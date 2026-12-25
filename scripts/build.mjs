@@ -45,7 +45,7 @@ a.foer = hashed('foer', 'js', bundle(join(root, 'src/app/foer.js')));
 a.app = hashed('app', 'js', bundle(join(root, 'src/app/app.js')));
 a.site = hashed('side', 'js', bundle(join(root, 'src/app/site.js')));
 a.ikoner = {};                                       // ikonerne har faste navne, så summen står i adressen. Så kan et led foran serveren ikke blive ved med at vise et gammelt
-for (const f of readdirSync(join(root, 'static'), { recursive: true }).sort()) { const p = join(root, 'static', f); if (!statSync(p).isFile()) continue; const body = readFileSync(p); put('/' + f, body, /\.svg$/.test(f)); if (/icon/.test(f)) a.ikoner['/' + f] = `/${f}?v=${sha256(body).slice(0, 10)}`; }  // ikoner til hjemmeskærmen gemmer telefonen selv
+for (const f of readdirSync(join(root, 'static'), { recursive: true }).sort()) { const p = join(root, 'static', f); if (!statSync(p).isFile()) continue; const body = readFileSync(p); put('/' + f, body, /\.svg$/.test(f)); if (/\.(png|svg|ico)$/.test(f)) a.ikoner['/' + f] = `/${f}?v=${sha256(body).slice(0, 10)}`; }  // alle billeder og ikoner får kontrolsum i adressen, så et led foran serveren ikke viser gamle filer
 // Mærket skifter, når noget i appen skifter, men ikke når kun en ordbog gør.
 const draft = pages({ a: { ...a, build: '-' }, ordbog: {}, withheld }); a.build = sha256(JSON.stringify([a, draft, files, src('sw.js').toString()])).slice(0, 12);
 const html = pages({ a, ordbog, withheld });
